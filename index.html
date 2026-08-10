@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#07120d" name="theme-color"/>
+<meta content="Material imersivo do Estatuto da PMMA com lei seca, esquemas de fixação, situações práticas e 20 questões CEBRASPE comentadas. Curso Prof. Thiago Oliveira." name="description"/>
+<title>Estatuto PMMA Imersivo • Curso Prof. Thiago Oliveira</title>
+<style>
+    :root {
+      color-scheme: dark;
+      --bg: #06100c;
+      --bg-2: #0a1711;
+      --surface: rgba(18, 38, 28, .80);
+      --surface-solid: #10261c;
+      --surface-2: #173326;
+      --surface-3: #1e4030;
+      --text: #f5f3ea;
+      --muted: #b9c7be;
+      --line: rgba(238, 231, 201, .15);
+      --gold: #e8bd58;
+      --gold-2: #ffdf88;
+      --green: #57d38c;
+      --green-2: #b4f2cb;
+      --red: #ff827e;
+      --blue: #7bc6ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --header-h: 72px;
+      --sidebar-w: 286px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f0e7;
+      --bg-2: #e8ecdf;
+      --surface: rgba(255,255,255,.86);
+      --surface-solid: #ffffff;
+      --surface-2: #eef5ec;
+      --surface-3: #e1eee5;
+      --text: #15221b;
+      --muted: #58665d;
+      --line: rgba(28, 55, 39, .15);
+      --gold: #9b6c00;
+      --gold-2: #7b5500;
+      --green: #167a43;
+      --green-2: #245c3a;
+      --red: #a73232;
+      --blue: #1a5f91;
+      --shadow: 0 22px 65px rgba(31, 51, 39, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(87,211,140,.13), transparent 31rem),
+        radial-gradient(circle at 88% 10%, rgba(232,189,88,.11), transparent 27rem),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+      z-index: -1;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: rgba(232,189,88,.34); color: var(--text); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 9999;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #142017;
+      font-weight: 900;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner {
+      width: min(100% - 28px, 1500px);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #0d1a12;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 8px 24px rgba(232,189,88,.22);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display:block; font-size: .92rem; letter-spacing:.05em; text-transform:uppercase; }
+    .brand-copy small { display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .top-progress {
+      margin-left: auto;
+      min-width: 180px;
+      max-width: 290px;
+      width: 22vw;
+      display: grid;
+      gap: 5px;
+    }
+    .top-progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; }
+    .progress-track { height: 6px; border-radius:999px; background:var(--line); overflow:hidden; }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold)); border-radius:999px; transition:width .18s ease; }
+
+    .toolbar { display:flex; gap:8px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-btn:hover { transform:translateY(-2px); border-color:rgba(232,189,88,.5); background:var(--surface-2); }
+    .icon-btn svg { width:20px; height:20px; }
+
+    .shell {
+      width: min(100% - 28px, 1500px);
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + 22px);
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      height: calc(100vh - var(--header-h) - 36px);
+      overflow:auto;
+      padding: 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .sidebar::-webkit-scrollbar { width:8px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--line); border-radius:999px; }
+    .sidebar-label { color:var(--gold); font-size:.72rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .sidebar h2 { margin:6px 0 14px; font-size:1.14rem; }
+    .search-wrap { position:relative; margin-bottom:14px; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted); }
+    .search-input {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--surface-solid);
+      color:var(--text);
+      padding:10px 12px 10px 37px;
+      outline:none;
+    }
+    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.1); }
+    .nav-list { list-style:none; padding:0; margin:0; display:grid; gap:5px; }
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:9px 10px;
+      border-radius:11px;
+      text-decoration:none;
+      color:var(--muted);
+      font-size:.88rem;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    .nav-link::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line); flex:0 0 auto; }
+    .nav-link:hover { color:var(--text); background:var(--surface-2); }
+    .nav-link.active { color:var(--text); background:linear-gradient(90deg,rgba(87,211,140,.14),rgba(232,189,88,.08)); border-color:rgba(87,211,140,.25); }
+    .nav-link.active::before { background:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.12); }
+    .sidebar-footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .kbd { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; background:var(--surface-solid); font-size:.7rem; font-weight:800; }
+
+    main { min-width:0; padding-bottom:100px; }
+    .section { scroll-margin-top: calc(var(--header-h) + 16px); margin-bottom:28px; }
+    .panel {
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:var(--surface);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel-body { padding:clamp(22px,4vw,44px); }
+
+    .hero {
+      position:relative;
+      min-height:640px;
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:-20%;
+      z-index:-3;
+      background:
+        radial-gradient(circle at 72% 26%, rgba(232,189,88,.22), transparent 20rem),
+        radial-gradient(circle at 28% 48%, rgba(87,211,140,.18), transparent 24rem),
+        conic-gradient(from 210deg at 70% 56%, transparent, rgba(87,211,140,.10), transparent 38%);
+      animation:drift 18s linear infinite alternate;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(90deg, color-mix(in srgb,var(--surface-solid) 96%,transparent) 0 51%, transparent 82%),
+        repeating-linear-gradient(132deg, transparent 0 40px, rgba(255,255,255,.018) 40px 41px);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:26px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--gold-2); text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:900; }
+    .eyebrow::before { content:""; width:28px; height:2px; background:var(--gold); }
+    .hero h1 { margin:14px 0 14px; max-width:830px; font-size:clamp(2.65rem,6vw,5.9rem); line-height:.94; letter-spacing:-.058em; }
+    .hero h1 span { color:var(--gold); }
+    .hero-lead { max-width:760px; font-size:clamp(1rem,1.4vw,1.22rem); color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:26px; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:46px;
+      padding:0 18px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      cursor:pointer;
+      font-weight:850;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#172015; border-color:transparent; box-shadow:0 13px 32px rgba(232,189,88,.2); }
+    .btn-secondary { background:var(--surface-solid); }
+    .btn svg { width:18px; height:18px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.08); font-size:.78rem; color:var(--muted); }
+    .pill b { color:var(--text); }
+    .credit-line { margin-top:18px; color:var(--muted); font-size:.82rem; }
+    .credit-line strong { color:var(--gold-2); }
+
+    .soldier-stage {
+      position:relative;
+      min-height:510px;
+      display:grid;
+      place-items:center;
+    }
+    .soldier-stage::before {
+      content:"";
+      position:absolute;
+      width:min(470px,94%);
+      aspect-ratio:1;
+      border-radius:50%;
+      border:1px solid rgba(232,189,88,.22);
+      box-shadow:0 0 0 42px rgba(87,211,140,.035), 0 0 0 84px rgba(232,189,88,.022);
+    }
+    .soldier-svg { width:min(500px,100%); height:auto; position:relative; z-index:2; filter:drop-shadow(0 35px 34px rgba(0,0,0,.35)); }
+    .hero-badge {
+      position:absolute;
+      z-index:3;
+      min-width:145px;
+      padding:11px 13px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb,var(--surface-solid) 90%,transparent);
+      box-shadow:0 14px 35px rgba(0,0,0,.22);
+      backdrop-filter:blur(14px);
+      font-size:.78rem;
+    }
+    .hero-badge strong { display:block; color:var(--gold-2); font-size:.9rem; }
+    .hero-badge.b1 { top:10%; left:0; }
+    .hero-badge.b2 { top:31%; right:0; }
+    .hero-badge.b3 { bottom:18%; left:1%; }
+    .hero-badge.b4 { right:2%; bottom:5%; }
+
+    .section-heading { display:grid; gap:7px; margin-bottom:22px; }
+    .section-heading .index { color:var(--gold); font-weight:950; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+    .section-heading h2 { margin:0; font-size:clamp(1.8rem,3.3vw,3rem); line-height:1.05; letter-spacing:-.035em; }
+    .section-heading p { margin:0; max-width:820px; color:var(--muted); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .card {
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface-solid);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--gold),var(--green)); opacity:.72; }
+    .card-icon { width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); margin-bottom:14px; color:var(--gold-2); font-weight:950; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); }
+    .card .micro { margin-top:12px; font-size:.78rem; color:var(--green-2); font-weight:800; }
+
+    .law-box {
+      position:relative;
+      padding:28px 26px 26px 30px;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(232,189,88,.28);
+      background:linear-gradient(135deg,rgba(232,189,88,.10),transparent 50%),var(--surface-solid);
+      font-family:var(--serif);
+      font-size:clamp(1rem,1.6vw,1.16rem);
+      line-height:1.78;
+    }
+    .law-box::before { content:"LEI SECA"; position:absolute; top:0; right:18px; transform:translateY(-50%); padding:5px 10px; border-radius:999px; background:var(--gold); color:#132016; font-family:var(--font); font-size:.67rem; font-weight:950; letter-spacing:.12em; }
+    .law-box mark { background:rgba(232,189,88,.21); color:inherit; padding:0 .18em; border-radius:.2em; }
+    .law-note { margin-top:10px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+
+    .callout {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:13px;
+      align-items:start;
+      padding:17px 18px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+    }
+    .callout + .callout { margin-top:10px; }
+    .callout-icon { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:rgba(232,189,88,.12); color:var(--gold-2); font-weight:950; }
+    .callout h3 { margin:0 0 4px; font-size:.96rem; }
+    .callout p { margin:0; color:var(--muted); font-size:.9rem; }
+    .callout.alert { border-color:rgba(255,130,126,.28); }
+    .callout.alert .callout-icon { color:var(--red); background:rgba(255,130,126,.12); }
+    .callout.success { border-color:rgba(87,211,140,.28); }
+    .callout.success .callout-icon { color:var(--green); background:rgba(87,211,140,.12); }
+
+    .formula {
+      margin-top:16px;
+      padding:18px;
+      border-radius:15px;
+      border:1px dashed rgba(232,189,88,.42);
+      background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.07));
+      text-align:center;
+      font-weight:950;
+      letter-spacing:.02em;
+    }
+
+    .compare {
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .compare-card { padding:22px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .compare-card h3 { margin:0 0 7px; }
+    .compare-card p { color:var(--muted); margin:0; }
+    .compare-card .tag { display:inline-flex; margin-bottom:12px; padding:5px 8px; border-radius:999px; background:rgba(87,211,140,.1); color:var(--green-2); font-size:.7rem; font-weight:900; text-transform:uppercase; letter-spacing:.12em; }
+    .compare-card.gold .tag { background:rgba(232,189,88,.12); color:var(--gold-2); }
+    .compare-vs { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+
+    .timeline { position:relative; display:grid; gap:12px; }
+    .timeline::before { content:""; position:absolute; left:18px; top:18px; bottom:18px; width:2px; background:linear-gradient(var(--gold),var(--green)); opacity:.55; }
+    .timeline-item { position:relative; display:grid; grid-template-columns:38px 1fr; gap:13px; align-items:start; }
+    .timeline-dot { width:38px; height:38px; z-index:1; border-radius:12px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .timeline-content { padding:14px 16px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .timeline-content h3 { margin:0 0 4px; font-size:.98rem; }
+    .timeline-content p { margin:0; color:var(--muted); font-size:.88rem; }
+
+    .case-study {
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(87,211,140,.08),rgba(232,189,88,.06)),var(--surface-solid);
+      overflow:hidden;
+    }
+    .case-head { padding:22px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+    .case-head h3 { margin:0 0 5px; font-size:1.35rem; }
+    .case-head p { margin:0; color:var(--muted); }
+    .case-tag { flex:0 0 auto; padding:7px 10px; border-radius:999px; background:rgba(232,189,88,.11); color:var(--gold-2); font-size:.74rem; font-weight:900; }
+    .case-body { padding:22px 24px; }
+
+    .scenario-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .scenario-btn {
+      text-align:left;
+      min-height:110px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:var(--surface-solid);
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .scenario-btn:hover, .scenario-btn.active { transform:translateY(-2px); border-color:var(--gold); background:linear-gradient(135deg,rgba(232,189,88,.10),rgba(87,211,140,.06)),var(--surface-solid); }
+    .scenario-btn strong { display:block; color:var(--gold-2); margin-bottom:5px; }
+    .scenario-btn span { color:var(--muted); font-size:.86rem; }
+    .scenario-result { margin-top:14px; min-height:126px; padding:20px; border-radius:17px; border:1px solid var(--line); background:var(--surface-2); }
+    .scenario-result small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.13em; }
+    .scenario-result h3 { margin:8px 0 6px; }
+    .scenario-result p { margin:0; color:var(--muted); }
+
+    details { border:1px solid var(--line); border-radius:14px; background:var(--surface-solid); overflow:hidden; }
+    details + details { margin-top:10px; }
+    summary { cursor:pointer; list-style:none; padding:15px 17px; font-weight:850; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:var(--surface-2); color:var(--gold); transition:transform .18s ease; }
+    details[open] summary::after { transform:rotate(45deg); }
+    .details-content { padding:0 17px 17px; color:var(--muted); }
+
+    .cheat-table { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .cheat-table th, .cheat-table td { padding:13px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    .cheat-table th { background:var(--surface-2); font-size:.75rem; text-transform:uppercase; letter-spacing:.11em; color:var(--gold-2); }
+    .cheat-table td { background:var(--surface-solid); font-size:.88rem; }
+    .cheat-table tr:last-child td { border-bottom:0; }
+
+    .quiz-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .quiz-brief { margin-bottom:16px; padding:16px 18px; border:1px solid rgba(232,189,88,.3); border-radius:15px; background:linear-gradient(135deg,rgba(232,189,88,.10),rgba(87,211,140,.06)); }
+    .quiz-brief strong { color:var(--gold-2); }
+    .quiz-brief p { margin:4px 0 0; color:var(--muted); font-size:.88rem; }
+    .score { display:flex; align-items:center; gap:10px; padding:8px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:.82rem; }
+    .score strong { color:var(--gold); }
+    .quiz-list { display:grid; gap:13px; }
+    .quiz-item { border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); padding:18px; }
+    .quiz-q { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; }
+    .quiz-num { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+    .quiz-q p { margin:0; font-weight:750; }
+    .quiz-copy { min-width:0; }
+    .question-meta { margin:0 0 14px; padding:14px 15px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); }
+    .question-meta div { min-width:0; display:grid; grid-template-columns:auto 1fr; gap:5px; align-items:baseline; font-size:.8rem; line-height:1.42; }
+    .question-meta dt { color:var(--muted); font-weight:750; }
+    .question-meta dd { margin:0; color:var(--text); font-weight:850; }
+    .question-meta .meta-wide { grid-column:1 / -1; }
+    .quiz-statement { line-height:1.55; }
+    .quiz-actions { display:flex; gap:8px; margin:14px 0 0 46px; flex-wrap:wrap; }
+    .quiz-btn { border:1px solid var(--line); background:var(--surface-2); padding:8px 13px; border-radius:10px; cursor:pointer; font-weight:850; }
+    .quiz-btn:hover { border-color:var(--gold); }
+    .quiz-btn.selected { background:rgba(232,189,88,.13); border-color:var(--gold); }
+    .quiz-decision { margin:12px 0 0 46px; padding:14px; border-radius:13px; display:none; background:var(--surface-2); border:1px solid var(--line); }
+    .quiz-decision.show { display:block; }
+    .quiz-decision p { margin:0 0 10px; color:var(--muted); font-size:.86rem; font-weight:800; }
+    .quiz-decision-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .quiz-decision .btn { padding:9px 13px; min-height:40px; }
+    .feedback { margin:12px 0 0 46px; padding:16px; border-radius:12px; display:none; font-size:.9rem; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(87,211,140,.10); border:1px solid rgba(87,211,140,.28); color:var(--green-2); }
+    .feedback.no { background:rgba(255,130,126,.09); border:1px solid rgba(255,130,126,.28); color:#ffc1bf; }
+    .feedback.blank { background:rgba(232,189,88,.09); border:1px solid rgba(232,189,88,.30); color:var(--text); }
+    .feedback p { margin:0 0 10px; line-height:1.62; }
+    .feedback p:last-of-type { margin-bottom:0; }
+    .feedback ul { margin:2px 0 12px 20px; padding:0; }
+    .feedback li { margin:5px 0; line-height:1.55; }
+    .feedback-status { padding-bottom:10px; border-bottom:1px solid var(--line); font-weight:950; }
+    .comment-answer { color:var(--gold-2); }
+    .comment-subtitle { margin:16px 0 7px; color:var(--gold-2); font-size:.92rem; text-transform:uppercase; letter-spacing:.07em; }
+    .comment-conclusion { font-weight:900; }
+    .feedback .statute-ref { display:block; margin-top:8px; font-weight:900; }
+    .quiz-stats { width:100%; color:var(--muted); font-size:.78rem; font-weight:800; }
+    .quiz-progress { width:100%; display:grid; gap:6px; }
+    .quiz-progress-row { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.76rem; font-weight:800; }
+    .quiz-progress .progress-track { height:8px; }
+    html[data-theme="light"] .feedback.no { color:#7c2424; }
+    .mission-result { margin-top:18px; padding:24px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .mission-result[hidden] { display:none; }
+    .mission-result.pass { border-color:rgba(87,211,140,.48); background:linear-gradient(135deg,rgba(87,211,140,.13),rgba(232,189,88,.06)),var(--surface-solid); }
+    .mission-result.fail { border-color:rgba(255,130,126,.45); background:linear-gradient(135deg,rgba(255,130,126,.11),rgba(232,189,88,.05)),var(--surface-solid); }
+    .mission-kicker { display:block; color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.13em; font-size:.75rem; }
+    .mission-result h3 { margin:8px 0 7px; font-size:clamp(1.45rem,4vw,2.15rem); }
+    .mission-result p { margin:7px 0 0; color:var(--muted); line-height:1.6; }
+    .mission-result .review-articles { color:var(--text); }
+    .mission-quote { margin-top:14px !important; padding-top:13px; border-top:1px solid var(--line); font-weight:850; color:var(--gold-2) !important; }
+
+    .flash-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .flashcard { min-height:190px; perspective:900px; cursor:pointer; }
+    .flash-inner { position:relative; width:100%; height:100%; min-height:190px; transition:transform .55s cubic-bezier(.2,.7,.2,1); transform-style:preserve-3d; }
+    .flashcard.flipped .flash-inner { transform:rotateY(180deg); }
+    .flash-face { position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface-solid); padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .flash-back { transform:rotateY(180deg); background:linear-gradient(145deg,rgba(87,211,140,.12),rgba(232,189,88,.08)),var(--surface-solid); }
+    .flash-face small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.12em; }
+    .flash-face h3 { margin:10px 0 0; line-height:1.12; }
+    .flash-face p { margin:8px 0 0; color:var(--muted); }
+    .flash-hint { color:var(--muted); font-size:.74rem; }
+
+    .footer-card { text-align:center; padding:38px; }
+    .footer-card strong { display:block; font-size:1.24rem; }
+    .footer-card p { color:var(--muted); margin:7px auto 0; max-width:720px; }
+    .signature { margin-top:18px; display:inline-flex; align-items:center; gap:10px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface-solid); font-weight:900; }
+    .signature span { color:var(--gold); }
+
+    .toast {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      max-width:min(420px,calc(100vw - 36px));
+      padding:13px 15px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface-solid);
+      box-shadow:var(--shadow);
+      transform:translateY(130%);
+      opacity:0;
+      transition:.28s ease;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .mobile-menu { display:none; }
+    .hidden-search { display:none !important; }
+
+    @keyframes drift { to { transform:translate3d(3%,2%,0) rotate(3deg); } }
+    @keyframes pulse { 50% { transform:scale(1.05); opacity:.88; } }
+
+    @media (max-width:1100px) {
+      .shell { grid-template-columns:1fr; }
+      .sidebar { position:fixed; left:14px; right:14px; top:calc(var(--header-h) + 10px); height:auto; max-height:calc(100vh - var(--header-h) - 26px); z-index:45; transform:translateY(-130%); opacity:0; transition:.25s ease; }
+      .sidebar.open { transform:translateY(0); opacity:1; }
+      .mobile-menu { display:grid; }
+      .hero-grid { grid-template-columns:1fr; }
+      .soldier-stage { min-height:470px; }
+      .hero::after { background:linear-gradient(180deg,color-mix(in srgb,var(--surface-solid) 94%,transparent) 0 53%,transparent 88%); }
+      .top-progress { display:none; }
+    }
+
+    @media (max-width:800px) {
+      :root { --header-h:64px; }
+      .topbar-inner { width:min(100% - 18px,1500px); }
+      .brand-copy small { max-width:170px; }
+      .shell { width:min(100% - 16px,1500px); padding-top:calc(var(--header-h) + 14px); }
+      .panel-body { padding:20px; }
+      .hero { min-height:auto; }
+      .hero h1 { font-size:clamp(2.45rem,13vw,4.4rem); }
+      .grid-2, .grid-3, .grid-4, .scenario-buttons, .flash-grid { grid-template-columns:1fr; }
+      .compare { grid-template-columns:1fr; }
+      .compare-vs { margin:auto; }
+      .law-box { padding:24px 18px 20px; }
+      .hero-badge { min-width:124px; font-size:.7rem; }
+      .hero-badge strong { font-size:.8rem; }
+      .cheat-table { display:block; overflow-x:auto; }
+    }
+
+    @media (max-width:500px) {
+      .brand-copy strong { font-size:.76rem; }
+      .brand-copy small { display:none; }
+      .hero-actions .btn { width:100%; }
+      .hero-meta { display:grid; grid-template-columns:1fr 1fr; }
+      .pill { justify-content:center; }
+      .soldier-stage { min-height:390px; }
+      .hero-badge.b1 { top:3%; left:0; }
+      .hero-badge.b2 { top:28%; right:0; }
+      .hero-badge.b3 { bottom:18%; left:0; }
+      .hero-badge.b4 { bottom:2%; right:0; }
+      .quiz-actions, .quiz-decision, .feedback { margin-left:0; }
+      .quiz-q { grid-template-columns:1fr; }
+      .question-meta { grid-template-columns:1fr; }
+      .question-meta .meta-wide { grid-column:auto; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.001ms !important; }
+    }
+
+    @media print {
+      :root { --text:#111; --muted:#444; --surface-solid:#fff; --surface:#fff; --surface-2:#f1f1f1; --line:#ccc; --gold:#7c5a00; --green:#1f6e41; }
+      body { background:#fff !important; color:#111; }
+      body::before,.topbar,.sidebar,.soldier-stage,.hero-actions,.quiz-actions,.toast { display:none !important; }
+      .shell { display:block; width:100%; padding:0; }
+      main { padding:0; }
+      .panel,.card,.law-box,.callout,details,.quiz-item,.flash-face,.case-study { box-shadow:none !important; backdrop-filter:none !important; break-inside:avoid; }
+      .hero { min-height:auto; }
+      .hero::before,.hero::after { display:none; }
+      .hero-grid { display:block; }
+      .section { margin-bottom:14px; }
+      .flashcard { min-height:auto; }
+      .flash-inner { transform:none !important; min-height:auto; }
+      .flash-face { position:static; backface-visibility:visible; }
+      .flash-back { transform:none; margin-top:6px; }
+    }
+  
+
+    .hero-badge.b5 { left:2%; bottom:2%; }
+    .hero-badge.b6 { right:1%; top:53%; }
+    .law-box .inciso { display:block; margin-top:12px; padding-left:1.35rem; text-indent:-1.35rem; }
+    .logic-strip { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-top:18px; padding:16px; border-radius:16px; border:1px dashed rgba(232,189,88,.42); background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); font-weight:900; }
+    .logic-strip .token { padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-solid); color:var(--gold-2); }
+    .logic-strip .arrow { color:var(--green); font-size:1.1rem; }
+    .calendar-demo { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .calendar-demo div { padding:14px 8px; text-align:center; border-radius:14px; border:1px solid var(--line); background:var(--surface-solid); }
+    .calendar-demo strong { display:block; color:var(--gold-2); font-size:1.15rem; }
+    .calendar-demo span { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; }
+    .calendar-demo .start { border-color:rgba(87,211,140,.45); box-shadow:inset 0 0 0 1px rgba(87,211,140,.15); }
+    .split-rule { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; margin-top:18px; }
+    .split-rule .mid { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .rule-card { padding:20px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .rule-card h3 { margin:0 0 7px; }
+    .rule-card p { margin:0; color:var(--muted); }
+    .rule-card strong { color:var(--gold-2); }
+    .decision-flow { display:grid; gap:12px; margin-top:18px; }
+    .decision-flow .step { display:grid; grid-template-columns:48px 1fr; gap:13px; align-items:center; padding:15px; border-radius:16px; border:1px solid var(--line); background:var(--surface-solid); }
+    .decision-flow .n { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#142017; font-weight:950; }
+    .decision-flow h3 { margin:0 0 3px; font-size:.98rem; }
+    .decision-flow p { margin:0; color:var(--muted); font-size:.88rem; }
+    @media (max-width:780px) {
+      .calendar-demo { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .split-rule { grid-template-columns:1fr; }
+      .split-rule .mid { margin:auto; }
+      .hero-badge.b5,.hero-badge.b6 { display:none; }
+    }
+
+    .law-paragraph { display:block; margin-top:12px; }
+    .law-paragraph:first-child { margin-top:0; }
+    .law-amendment { display:block; margin-top:8px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+    .revoked-line { display:block; margin-top:12px; padding:10px 12px; border-left:3px solid var(--red); border-radius:8px; background:rgba(255,130,126,.08); font-family:var(--font); color:var(--red); font-weight:900; }
+    .update-banner { margin-top:18px; padding:18px; border-radius:17px; border:1px solid rgba(232,189,88,.35); background:linear-gradient(135deg,rgba(232,189,88,.14),rgba(87,211,140,.08)); }
+    .update-banner strong { display:block; color:var(--gold-2); font-size:1.04rem; margin-bottom:5px; }
+    .update-banner p { margin:0; color:var(--muted); }
+    .stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .stat { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); text-align:center; }
+    .stat strong { display:block; color:var(--gold-2); font-size:clamp(1.6rem,3vw,2.35rem); line-height:1; }
+    .stat span { display:block; margin-top:8px; color:var(--muted); font-size:.82rem; }
+    .memory-chain { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:18px; padding:18px; border:1px dashed rgba(232,189,88,.42); border-radius:16px; background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); }
+    .memory-chain .step-token { padding:9px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-solid); color:var(--gold-2); font-weight:900; }
+    .memory-chain .arrow { color:var(--green); font-weight:950; }
+    .check-list { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; }
+    .check-list li { position:relative; padding:11px 13px 11px 42px; border:1px solid var(--line); border-radius:13px; background:var(--surface-solid); color:var(--muted); }
+    .check-list li::before { content:'✓'; position:absolute; left:13px; top:10px; width:22px; height:22px; display:grid; place-items:center; border-radius:7px; background:rgba(87,211,140,.12); color:var(--green); font-weight:950; }
+    .source-note { margin-top:18px; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:.82rem; }
+    .ig-highlight { color:var(--gold-2); font-weight:950; letter-spacing:.03em; }
+    .mini-table { width:100%; border-collapse:separate; border-spacing:0; margin-top:18px; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .mini-table th,.mini-table td { padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    .mini-table th { background:var(--surface-2); color:var(--gold-2); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; }
+    .mini-table td { background:var(--surface-solid); font-size:.88rem; }
+    .mini-table tr:last-child td { border-bottom:0; }
+    @media(max-width:800px){ .stat-grid{grid-template-columns:1fr;} }
+
+
+    .concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .concept-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid);position:relative;overflow:hidden}
+    .concept-card::after{content:"";position:absolute;inset:auto -35px -35px auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(232,189,88,.14),transparent 70%)}
+    .concept-card b{display:block;color:var(--gold-2);font-size:1.03rem;margin-bottom:6px}
+    .concept-card p{margin:0;color:var(--muted)}
+    .circle-map{display:grid;gap:14px;margin-top:18px}
+    .circle-row{display:grid;grid-template-columns:1.05fr 1.15fr 1.4fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface-solid)}
+    .circle-cell{padding:16px;border-right:1px solid var(--line)}
+    .circle-cell:last-child{border-right:0}
+    .circle-cell small{display:block;color:var(--gold);font-weight:950;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+    .circle-cell strong{display:block;margin-bottom:4px}
+    .circle-cell span{color:var(--muted);font-size:.88rem}
+    .rank-ladder{display:grid;gap:10px;margin-top:18px}
+    .rank-step{display:grid;grid-template-columns:54px 1fr auto;gap:13px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--surface-solid)}
+    .rank-step .badge{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;font-weight:950}
+    .rank-step h3{margin:0 0 2px;font-size:.98rem}
+    .rank-step p{margin:0;color:var(--muted);font-size:.86rem}
+    .rank-step .members{color:var(--green-2);font-weight:900;text-align:right}
+    .authority-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .authority-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(87,211,140,.08),rgba(232,189,88,.06)),var(--surface-solid)}
+    .authority-card h3{margin:0 0 8px;color:var(--gold-2)}
+    .authority-card p{margin:0;color:var(--muted)}
+    .authority-card .chain{margin-top:12px;font-weight:950}
+    .status-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .status-chip{padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);font-weight:900}
+    .status-chip em{font-style:normal;color:var(--gold-2)}
+    @media(max-width:900px){.concept-grid,.authority-pair{grid-template-columns:1fr}.circle-row{grid-template-columns:1fr}.circle-cell{border-right:0;border-bottom:1px solid var(--line)}.circle-cell:last-child{border-bottom:0}.rank-step{grid-template-columns:48px 1fr}.rank-step .members{grid-column:2;text-align:left}}
+
+
+
+.definition-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:18px 0}.definition-chain>article,.vacancy-grid>article,.role-matrix>article{background:linear-gradient(145deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:18px;padding:18px;min-height:128px}.definition-chain>span,.role-arrow{font-size:28px;font-weight:900;color:var(--gold);text-align:center}.definition-chain small,.role-matrix small{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.13em;font-weight:900}.definition-chain strong{display:block;font-size:1.05rem;margin:8px 0}.definition-chain p,.vacancy-grid p,.role-matrix p{margin:0;color:var(--muted)}
+.vacancy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.vacancy-grid b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(232,189,88,.14);border:1px solid rgba(232,189,88,.4);color:var(--gold);font-size:1.1rem}.vacancy-grid h3{margin:12px 0 6px}.vacancy-grid span{display:inline-block;margin-top:12px;color:var(--green);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.role-matrix{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:18px}.role-matrix h3{margin:8px 0}
+.residual-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}.residual-grid article{min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:18px;padding:14px}.residual-grid b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(87,211,140,.13);border:1px solid rgba(87,211,140,.4);color:var(--green);font-size:1.05rem;margin-bottom:10px}.residual-grid span{font-weight:800;font-size:.88rem}
+.authority-update{margin-top:18px;padding:20px 22px;border-radius:18px;border:1px solid rgba(232,189,88,.45);background:linear-gradient(135deg,rgba(232,189,88,.10),rgba(87,211,140,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.authority-update .update-tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(232,189,88,.14);color:var(--gold);font-size:.72rem;font-weight:900;letter-spacing:.11em}.authority-update h3{margin:12px 0 8px}.authority-update p{color:var(--muted);line-height:1.72}.authority-update .micro{font-size:.86rem;padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:850px){.definition-chain{grid-template-columns:1fr}.definition-chain>span{transform:rotate(90deg)}.vacancy-grid,.residual-grid{grid-template-columns:1fr 1fr}.role-matrix{grid-template-columns:1fr}.role-arrow{transform:rotate(90deg)}}
+@media(max-width:560px){.vacancy-grid,.residual-grid{grid-template-columns:1fr}}
+
+    .number-focus { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .number-card { position:relative; padding:22px 18px; border:1px solid var(--line); border-radius:18px; background:var(--surface-solid); text-align:center; overflow:hidden; }
+    .number-card::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--green),var(--gold)); }
+    .number-card strong { display:block; color:var(--gold-2); font-size:clamp(2rem,4vw,3.4rem); line-height:1; letter-spacing:-.04em; }
+    .number-card span { display:block; margin-top:8px; color:var(--muted); font-size:.82rem; }
+    .dual-track { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
+    .track { border:1px solid var(--line); border-radius:18px; background:var(--surface-solid); padding:20px; }
+    .track h3 { margin:0 0 12px; color:var(--gold-2); }
+    .track-step { display:grid; grid-template-columns:38px 1fr; gap:11px; align-items:start; padding:10px 0; border-top:1px solid var(--line); }
+    .track-step:first-of-type { border-top:0; }
+    .track-step b { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:var(--surface-2); color:var(--gold); }
+    .track-step p { margin:0; color:var(--muted); font-size:.9rem; }
+    .track-step strong { color:var(--text); }
+    .statute-ref { margin-top:10px; font-size:.78rem; color:var(--blue); font-weight:850; }
+    .law-box .inciso { display:block; margin-top:12px; padding-left:1.35rem; text-indent:-1.35rem; }
+    .law-box .paragraph { display:block; margin-top:14px; }
+    .truth-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .truth-card { padding:18px; border-radius:16px; border:1px solid var(--line); background:var(--surface-solid); }
+    .truth-card strong { display:block; margin-bottom:6px; color:var(--gold-2); }
+    .truth-card p { margin:0; color:var(--muted); }
+    @media (max-width:800px) { .number-focus,.dual-track,.truth-grid { grid-template-columns:1fr; } }
+
+
+    /* Navegação por blocos e acompanhamento de estudo */
+    .block-selector { overflow:hidden; border-color:rgba(232,189,88,.28); }
+    .block-selector .panel-body { position:relative; }
+    .block-selector .panel-body::after { content:""; position:absolute; inset:auto -90px -120px auto; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(232,189,88,.13),transparent 66%); pointer-events:none; }
+    .block-kicker { display:flex; align-items:center; gap:10px; color:var(--green); font-size:.76rem; font-weight:950; letter-spacing:.16em; text-transform:uppercase; }
+    .block-kicker::before { content:""; width:28px; height:2px; background:var(--gold); }
+    .block-selector h1 { max-width:900px; margin:12px 0 10px; font-size:clamp(2.25rem,5vw,4.6rem); line-height:.98; letter-spacing:-.055em; }
+    .block-selector h1 span { color:var(--gold-2); }
+    .block-selector .intro { max-width:820px; color:var(--muted); font-size:1.05rem; line-height:1.75; }
+    .block-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:28px; }
+    .block-card { position:relative; display:flex; flex-direction:column; min-height:300px; padding:24px; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,var(--surface-solid),var(--surface-2)); box-shadow:0 18px 40px rgba(0,0,0,.18); }
+    .block-card::after { content:attr(data-number); position:absolute; right:-10px; bottom:-35px; color:rgba(232,189,88,.07); font-size:8rem; font-weight:950; line-height:1; }
+    .block-card.active { border-color:rgba(87,211,140,.62); box-shadow:0 0 0 3px rgba(87,211,140,.10),0 22px 50px rgba(0,0,0,.25); }
+    .block-topline { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .block-label { color:var(--gold); font-size:.72rem; font-weight:950; letter-spacing:.14em; text-transform:uppercase; }
+    .verified-badge { padding:6px 9px; border:1px solid rgba(87,211,140,.32); border-radius:999px; color:var(--green-2); background:rgba(87,211,140,.08); font-size:.67rem; font-weight:900; text-transform:uppercase; }
+    .block-card h2 { margin:24px 0 8px; font-size:clamp(1.55rem,3vw,2.35rem); letter-spacing:-.035em; }
+    .block-card p { margin:0; color:var(--muted); line-height:1.65; }
+    .block-card .topics { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 24px; }
+    .block-card .topics span { padding:6px 9px; border:1px solid var(--line); border-radius:999px; color:var(--text); background:rgba(255,255,255,.025); font-size:.73rem; }
+    .study-route { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .study-route article { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; padding:15px; border:1px solid var(--line); border-radius:16px; background:var(--surface-solid); }
+    .study-route b { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#142017; }
+    .study-route strong { display:block; margin-bottom:3px; }
+    .study-route p { margin:0; color:var(--muted); font-size:.82rem; line-height:1.5; }
+    .block-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; position:relative; z-index:2; }
+    .block-actions .btn { justify-content:center; }
+    .block-progress { margin-top:18px; position:relative; z-index:2; }
+    .block-progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.75rem; }
+    .block-progress-track { height:7px; margin-top:7px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.07); }
+    .block-progress-fill { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--green),var(--gold)); transition:width .25s ease; }
+    .block-nav { display:flex; gap:8px; margin:18px 0 26px; padding:8px; position:sticky; top:calc(var(--header-h) + 10px); z-index:20; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--bg-2) 90%,transparent); backdrop-filter:blur(18px); box-shadow:0 16px 35px rgba(0,0,0,.2); }
+    .block-tab { flex:1; min-height:44px; padding:9px 12px; border:1px solid transparent; border-radius:11px; color:var(--muted); background:transparent; font:inherit; font-size:.78rem; font-weight:900; cursor:pointer; }
+    .block-tab:hover { color:var(--text); background:var(--surface-2); }
+    .block-tab.active { color:#07120d; background:linear-gradient(135deg,var(--gold),var(--gold-2)); }
+    .nav-group-title { display:flex; justify-content:space-between; align-items:center; margin:16px 8px 6px; color:var(--muted); font-size:.68rem; font-weight:900; letter-spacing:.10em; text-transform:uppercase; }
+    .nav-group-title span { color:var(--gold); }
+    .nav-link.block-home::before { background:var(--green); }
+    .nav-group.inactive { opacity:.48; }
+    .nav-group.inactive:hover { opacity:1; }
+    .law-sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+    .sequence-card { padding:16px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .sequence-card small { display:block; color:var(--gold); font-weight:950; letter-spacing:.1em; text-transform:uppercase; }
+    .sequence-card strong { display:block; margin:8px 0 5px; }
+    .sequence-card p { margin:0; color:var(--muted); font-size:.86rem; line-height:1.55; }
+    .article-tools { display:flex; justify-content:flex-end; margin-top:18px; }
+    .study-check { display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:10px 14px; border:1px solid rgba(87,211,140,.32); border-radius:12px; color:var(--green-2); background:rgba(87,211,140,.07); font:inherit; font-size:.78rem; font-weight:900; cursor:pointer; }
+    .study-check::before { content:""; width:17px; height:17px; border:2px solid currentColor; border-radius:5px; }
+    .study-check[aria-pressed="true"] { color:#07120d; border-color:var(--green); background:var(--green); }
+    .study-check[aria-pressed="true"]::before { content:"✓"; display:grid; place-items:center; border-color:#07120d; font-size:.75rem; }
+    @media (max-width:800px) {
+      .block-grid,.law-sequence,.study-route { grid-template-columns:1fr; }
+      .block-card { min-height:auto; }
+      .block-nav { overflow-x:auto; top:calc(var(--header-h) + 6px); }
+      .block-tab { flex:0 0 auto; white-space:nowrap; }
+    }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar"><div class="topbar-inner">
+  <button aria-expanded="false" aria-label="Abrir navegação" class="icon-btn mobile-menu" id="menuBtn" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <a class="brand" href="#blocos"><span aria-hidden="true" class="brand-mark"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.3 8.6-7 10-3.7-1.4-7-5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-5"></path></svg></span><span class="brand-copy"><strong>Estatuto PMMA</strong><small>Lei nº 6.513/1995 • Material de apoio</small></span></a>
+  <div class="top-progress" aria-label="Progresso de leitura"><div class="top-progress-row"><span>Progresso</span><strong id="progressText">0%</strong></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+  <div class="toolbar">
+    <button aria-label="Alternar tema" class="icon-btn" id="themeBtn" title="Alternar tema (D)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"></path></svg></button>
+    <button aria-label="Abrir explicações" class="icon-btn" id="expandBtn" title="Abrir explicações" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"></path></svg></button>
+    <button aria-label="Imprimir material" class="icon-btn" id="printBtn" title="Imprimir (P)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path></svg></button>
+  </div>
+</div></header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do material">
+    <div class="sidebar-label">LEITURA IMERSIVA</div><h2>Escolha seu bloco</h2>
+    <div class="search-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input aria-label="Buscar no material" class="search-input" id="searchInput" placeholder="Buscar palavra ou artigo…" type="search"/></div>
+    <nav><ul class="nav-list">
+      <li><a class="nav-link block-home" href="#blocos">Escolher bloco</a></li>
+      <li class="nav-group" data-block="33-38"><div class="nav-group-title">Bloco 01 <span>Arts. 33–38</span></div></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art33">Art. 33 • Situação no cargo</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art34">Art. 34 • Designação</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art35">Art. 35 • Função policial-militar</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art36">Art. 36 • Órgãos</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art37">Art. 37 • Vedação</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#art38">Art. 38 • Natureza civil</a></li>
+      <li class="nav-group" data-block="33-38"><a class="nav-link" data-block="33-38" href="#quiz">Treino CEBRASPE • 20 questões</a></li>
+      <li class="nav-group" data-block="111-114"><div class="nav-group-title">Bloco 02 <span>Arts. 111–115</span></div></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#inicio">Visão geral do bloco</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#art111">Art. 111 • Ausente</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#art112">Art. 112 • Desertor</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#comparacao1">Ausente × desertor</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#efeitos-desercao">Agregação e deserção</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#art113">Art. 113 • Desaparecido</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#comparacao2">Desertor × desaparecido</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#art114">Art. 114 • Extraviado</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#art115">Art. 115 • Desligamento</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#efeitos-extravio">Agregação e extravio</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#mapa">Mapa de memorização</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#aplicacao">Identifique a situação</a></li>
+      <li class="nav-group" data-block="111-114"><a class="nav-link" data-block="111-114" href="#quiz">Treino CEBRASPE • 20 questões</a></li>
+    </ul></nav>
+    <div class="sidebar-footer"><strong>CURSO PROF. THIAGO OLIVEIRA</strong><br/><span style="color:var(--gold-2);font-weight:950">@PROFTHOLIVEIRA</span><br/><br/>Atalhos: <span class="kbd">/</span> buscar, <span class="kbd">D</span> tema, <span class="kbd">P</span> imprimir.</div>
+  </aside>
+
+  <main id="conteudo">
+
+    <section class="section panel block-selector" id="blocos" data-title="Escolha de bloco">
+      <div class="panel-body">
+        <div class="block-kicker">Trilha de Lei Seca • Estatuto PMMA</div>
+        <h1>Escolha o bloco e estude <span>na sua ordem</span></h1>
+        <p class="intro">A leitura foi dividida em blocos independentes. Comece pelos arts. 33 a 38 ou abra diretamente o bloco de ausência, deserção, desaparecimento e extravio.</p>
+        <div class="study-route" aria-label="Roteiro de estudo">
+          <article><b>1</b><div><strong>Leia a lei seca</strong><p>Observe os destaques e os esquemas de cada artigo.</p></div></article>
+          <article><b>2</b><div><strong>Marque o progresso</strong><p>Use o botão “estudado” para acompanhar os artigos concluídos.</p></div></article>
+          <article><b>3</b><div><strong>Cumpra a missão</strong><p>Resolva as 20 questões e alcance pelo menos 60% de acertos.</p></div></article>
+        </div>
+        <div class="block-grid">
+          <article class="block-card" data-block-card="33-38" data-number="01">
+            <div class="block-topline"><span class="block-label">Bloco 01</span><span class="verified-badge">6 artigos</span></div>
+            <h2>Arts. 33 a 38</h2>
+            <p>Cargo, função policial-militar, órgãos de exercício e função de natureza civil.</p>
+            <div class="topics"><span>Situação no cargo</span><span>Funções</span><span>Órgãos</span><span>Limites</span></div>
+            <div class="block-actions"><button class="btn btn-primary choose-block" data-block="33-38" data-target="art33" type="button">Estudar este bloco</button><a class="btn btn-secondary direct-link" data-block="33-38" href="#art36">Ir ao art. 36</a><a class="btn btn-secondary direct-link" data-block="33-38" href="#quiz">Ir às questões</a></div>
+            <div class="block-progress"><div class="block-progress-row"><span>Progresso do bloco</span><strong data-block-progress-text="33-38">0/6</strong></div><div class="block-progress-track"><div class="block-progress-fill" data-block-progress-fill="33-38"></div></div></div>
+          </article>
+          <article class="block-card" data-block-card="111-114" data-number="02">
+            <div class="block-topline"><span class="block-label">Bloco 02</span><span class="verified-badge">5 artigos centrais</span></div>
+            <h2>Arts. 111 a 115</h2>
+            <p>Ausência, deserção, desaparecimento, extravio e desligamento do serviço ativo.</p>
+            <div class="topics"><span>Ausente</span><span>Desertor</span><span>Desaparecido</span><span>Extraviado</span></div>
+            <div class="block-actions"><button class="btn btn-primary choose-block" data-block="111-114" data-target="inicio" type="button">Estudar este bloco</button><a class="btn btn-secondary direct-link" data-block="111-114" href="#quiz">Ir às questões</a></div>
+            <div class="block-progress"><div class="block-progress-row"><span>Progresso da Lei Seca</span><strong data-block-progress-text="111-114">0/5</strong></div><div class="block-progress-track"><div class="block-progress-fill" data-block-progress-fill="111-114"></div></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <div class="block-nav" aria-label="Alternar bloco de estudo">
+      <button class="block-tab active" data-block="33-38" type="button">Bloco 01 • Arts. 33–38</button>
+      <button class="block-tab" data-block="111-114" type="button">Bloco 02 • Arts. 111–115</button>
+      <button class="block-tab" data-block="home" type="button">Escolher outro bloco</button>
+    </div>
+
+    <section data-study-block="33-38" class="section panel" id="art33" data-title="Art. 33 — situação em relação ao cargo">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 33</span><h2>Situação em relação ao cargo</h2><p>O artigo apresenta duas situações e diferencia o atendimento aos requisitos do cargo.</p></div>
+        <div class="law-box"><strong>Art. 33 -</strong> O servidor militar poderá encontrar-se, em relação ao cargo, nas seguintes situações:<span class="inciso"><strong>I - Efetivo –</strong> é a situação do militar nomeado ou designado para exercer um cargo, quando satisfaz aos requisitos do grau hierárquico, do quadro e da especialização;</span><span class="inciso"><strong>II - Interino –</strong> é a situação do militar quando desempenha as obrigações do cargo e sem satisfazer aos requisitos previstos no inciso anterior.</span></div>
+        <div class="compare"><article class="compare-card"><span class="tag">EFETIVO</span><h3>Satisfaz aos requisitos</h3><p>Grau hierárquico, quadro e especialização.</p></article><div class="compare-vs">×</div><article class="compare-card gold"><span class="tag">INTERINO</span><h3>Sem satisfazer aos requisitos</h3><p>Desempenha as obrigações do cargo.</p></article></div>
+        <div class="article-tools"><button class="study-check" data-article="33" data-block="33-38" aria-pressed="false" type="button">Marcar art. 33 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="33-38" class="section panel" id="art34" data-title="Art. 34 — designação na falta de qualificado">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 34</span><h2>Falta de militar qualificado</h2><p>A designação excepcional deve observar a precedência hierárquica.</p></div>
+        <div class="law-box"><strong>Art. 34 -</strong> Na falta de militar qualificado para a função, poderá ser designado para o exercício da mesma outro militar de posto ou graduação inferior, obedecida a precedência hierárquica.</div>
+        <div class="logic-strip"><span class="token">FALTA DE QUALIFICADO</span><span class="arrow">→</span><span class="token">POSTO OU GRADUAÇÃO INFERIOR</span><span class="arrow">→</span><span class="token">PRECEDÊNCIA HIERÁRQUICA</span></div>
+        <div class="article-tools"><button class="study-check" data-article="34" data-block="33-38" aria-pressed="false" type="button">Marcar art. 34 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="33-38" class="section panel" id="art35" data-title="Art. 35 — função policial-militar">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 35</span><h2>Exercício de função policial-militar</h2><p>Organização, ensino e disposição para órgãos específicos compõem o núcleo do artigo.</p></div>
+        <div class="law-box"><strong>Art. 35 -</strong> São considerados no exercício de função policial-militar, os militares da ativa que se encontrarem nas seguintes situações:<span class="inciso"><strong>I -</strong> os policiais-militares que se encontrarem no exercício de funções previstas no Quadro de Organização da Polícia Militar;</span><span class="inciso"><strong>II -</strong> os de Instrutor ou aluno de estabelecimento de ensino das Forças Armadas ou de outras corporações militares no País ou no exterior;</span><span class="inciso"><strong>III -</strong> os de Instrutor ou aluno de outros estabelecimentos de ensino, de interesse da Polícia Militar, assim reconhecido pelo Comandante-Geral;</span><span class="inciso"><strong>IV -</strong> colocados à disposição:</span><span class="inciso"><strong>a)</strong> dos Gabinetes da Presidência e da Vice-Presidência da República;</span><span class="inciso"><strong>b)</strong> do Estado-Maior das Forças Armadas;</span><span class="inciso"><strong>c)</strong> da Secretaria de Assuntos Estratégicos;</span><span class="inciso"><strong>d)</strong> de órgãos de inteligência de outras Polícias Militares.</span></div>
+        <div class="law-sequence"><article class="sequence-card"><small>Inciso I</small><strong>Quadro de Organização</strong><p>Funções previstas na estrutura da Polícia Militar.</p></article><article class="sequence-card"><small>Incisos II e III</small><strong>Ensino</strong><p>Instrutor ou aluno, conforme as hipóteses legais.</p></article><article class="sequence-card"><small>Inciso IV</small><strong>À disposição</strong><p>Somente nos órgãos enumerados nas alíneas.</p></article></div>
+        <div class="article-tools"><button class="study-check" data-article="35" data-block="33-38" aria-pressed="false" type="button">Marcar art. 35 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="33-38" class="section panel" id="art36" data-title="Art. 36 — órgãos de exercício militar">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 36</span><h2>Função militar ou de interesse militar</h2><p>Este é o artigo mais extenso do bloco: são treze órgãos e quatro parágrafos.</p></div>
+        <div class="law-box" style="margin-top:18px"><strong>Art. 36 -</strong> São, ainda, considerados no exercício de função militar, ou de natureza militar, ou ainda de interesse militar, os militares da ativa em serviços nos seguintes órgãos: <span class="law-amendment">(Redação dada pela Lei nº 12.597, de 03 de julho de 2025).</span><span class="inciso"><strong>I -</strong> assessoria militar do Governador e Gabinete do Vice-Governador do Maranhão;</span><span class="inciso"><strong>II -</strong> gabinete do Presidente da Assembleia Legislativa do Estado do Maranhão;</span><span class="inciso"><strong>III -</strong> gabinete do Presidente do Tribunal de Justiça do Estado do Maranhão;</span><span class="inciso"><strong>IV -</strong> Secretaria de Estado da Segurança Pública - SSP;</span><span class="inciso"><strong>V -</strong> Auditoria da Justiça Militar;</span><span class="inciso"><strong>VI -</strong> Diretoria-Geral do Departamento Estadual de Trânsito - DETRAN;</span><span class="inciso"><strong>VII -</strong> Centro Integrado de Operação de Segurança, Pacto pela Paz ou Corregedoria do Sistema de Segurança Pública;</span><span class="inciso"><strong>VIII -</strong> Gabinete de Segurança Institucional da Procuradoria-Geral de Justiça do Estado do Maranhão;</span><span class="inciso"><strong>IX -</strong> Gabinete de Segurança Institucional do Tribunal de Contas do Estado do Maranhão;</span><span class="inciso"><strong>X -</strong> Diretoria de Segurança Institucional do Tribunal de Justiça do Estado do Maranhão;</span><span class="inciso"><strong>XI -</strong> Tribunal Regional Eleitoral.</span><span class="inciso"><strong>XII -</strong> a Defensoria Pública do Maranhão; <span class="law-amendment">(Incluído pela Lei nº 12.597, de 2025).</span></span><span class="inciso"><strong>XIII -</strong> as instituições de ensino públicas do sistema estadual ou municipal de educação básica com gestão compartilhada com a Polícia Militar ou com o Corpo de Bombeiros Militar. <span class="law-amendment">(Incluído pela Lei nº 12.597, de 2025).</span></span><span class="paragraph"><strong>§ 1º -</strong> A requisição ou o pedido de cessão do militar da ativa para os órgãos relacionados neste artigo é considerado para todos os efeitos legais, devendo ser observado o número de vagas, destinadas a esses órgãos, no Quadro de Organização da Polícia Militar ou do Corpo de Bombeiros Militar, fixadas pelo Comandante Geral da Corporação. <span class="law-amendment">(Redação dada pela Lei nº 12.597, de 2025).</span></span><span class="paragraph"><strong>§ 2º -</strong> Compete ao Chefe do Executivo liberar militar para os casos previstos neste artigo, podendo delegar essa competência para autoridade diversa. <span class="law-amendment">(Redação dada pela Lei nº 12.597, de 2025).</span></span><span class="paragraph"><strong>§ 3º -</strong> Ao militar posto à disposição dos órgãos de que trata este artigo não se aplica o instituto da agregação. <span class="law-amendment">(Incluído pela Lei nº 12.597, de 2025).</span></span><span class="paragraph"><strong>§ 4º -</strong> O disposto no § 3º aplica-se ao militar que se encontrava à disposição dos órgãos mencionados neste artigo até a data da publicação desta Lei. <span class="law-amendment">(Incluído pela Lei nº 12.597, de 2025).</span></span></div>
+        <div class="law-sequence"><article class="sequence-card"><small>§ 1º</small><strong>Vagas no QO</strong><p>Devem ser observadas as vagas fixadas pelo Comandante Geral.</p></article><article class="sequence-card"><small>§ 2º</small><strong>Chefe do Executivo</strong><p>Libera o militar e pode delegar a competência.</p></article><article class="sequence-card"><small>§§ 3º e 4º</small><strong>Sem agregação</strong><p>Regra aplicável também a quem já estava à disposição.</p></article></div>
+        <div class="article-tools"><button class="study-check" data-article="36" data-block="33-38" aria-pressed="false" type="button">Marcar art. 36 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="33-38" class="section panel" id="art37" data-title="Art. 37 — vedação de nova disposição">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 37</span><h2>Vedação durante a designação</h2><p>Enquanto estiver em órgão do art. 36, o militar não pode passar à disposição de outro órgão.</p></div>
+        <div class="law-box"><strong>Art. 37 -</strong> Os policiais-militares da ativa, enquanto nomeados ou designados para exercerem cargo ou função em qualquer dos órgãos relacionados ao art. 36, não poderão passar à disposição de outro órgão.</div>
+        <div class="formula">NOMEADO OU DESIGNADO EM ÓRGÃO DO ART. 36 → NÃO PODE PASSAR À DISPOSIÇÃO DE OUTRO ÓRGÃO</div>
+        <div class="article-tools"><button class="study-check" data-article="37" data-block="33-38" aria-pressed="false" type="button">Marcar art. 37 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="33-38" class="section panel" id="art38" data-title="Art. 38 — função de natureza civil">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO IV • ART. 38</span><h2>Função de natureza civil</h2><p>O enquadramento alcança cargos fora dos arts. 35 e 36 e excedentes às vagas do Quadro de Organização.</p></div>
+        <div class="law-box"><strong>Art. 38 -</strong> Os policiais-militares, nomeados para função ou cargo não catalogados nos arts. 35 e 36 desta Lei, bem como os excedentes às vagas existentes nos quadros de organização, serão considerados no exercício de função de natureza civil. <span class="law-amendment">(Alterado pela Lei nº 7.855, de 31 de janeiro de 2003).</span></div>
+        <div class="compare"><article class="compare-card"><span class="tag">HIPÓTESE 1</span><h3>Fora dos arts. 35 e 36</h3><p>Função ou cargo não catalogados nesses dispositivos.</p></article><div class="compare-vs">+</div><article class="compare-card gold"><span class="tag">HIPÓTESE 2</span><h3>Excedente às vagas</h3><p>Ultrapassa as vagas existentes no Quadro de Organização.</p></article></div>
+        <div class="callout success" style="margin-top:16px"><div class="callout-icon">✓</div><div><h3>Fechamento do bloco</h3><p>Use os arts. 35 e 36 como catálogo. O art. 38 trata do que está fora desse catálogo e dos excedentes às vagas.</p></div></div>
+        <div class="article-tools"><button class="study-check" data-article="38" data-block="33-38" aria-pressed="false" type="button">Marcar art. 38 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel hero" id="inicio" data-title="Visão geral">
+      <div class="panel-body hero-grid">
+        <div>
+          <div class="eyebrow">CURSO PROF. THIAGO OLIVEIRA • PMMA</div>
+          <h1>Ausência, deserção, <span>desaparecimento e extravio</span></h1>
+          <p class="hero-lead">Lei seca integral dos arts. 111 a 115, com complementos essenciais dos arts. 106, 144, 146 e 147 sobre agregação, desligamento e reinclusão.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#art111">Iniciar leitura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-secondary" href="#quiz">Treinar CEBRASPE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span class="pill"><b>5</b> artigos centrais</span>
+            <span class="pill"><b>4</b> complementos legais</span>
+            <span class="pill"><b>Lei seca</b> integral</span>
+            <span class="pill"><b>20</b> itens C/E</span>
+            <span class="pill"><b>Foco</b> PMMA</span>
+          </div>
+          <div class="credit-line">Material exclusivo do <strong>Curso Prof. Thiago Oliveira • @PROFTHOLIVEIRA</strong></div>
+        </div>
+        <div aria-label="Ilustração de militar operacional" class="soldier-stage">
+<svg aria-labelledby="soldierTitle soldierDesc" class="soldier-svg" role="img" viewbox="0 0 520 640">
+<title id="soldierTitle">Militar operacional em equipamento tático</title>
+<desc id="soldierDesc">Ilustração vetorial de militar da Polícia Militar em posição de prontidão.</desc>
+<defs><lineargradient id="armor" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#244b39"></stop><stop offset=".55" stop-color="#173326"></stop><stop offset="1" stop-color="#0a1711"></stop></lineargradient><filter id="softGlow"><fegaussianblur result="blur" stddeviation="8"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs>
+<ellipse cx="270" cy="590" fill="rgba(0,0,0,.28)" rx="160" ry="24"></ellipse>
+<path d="M198 104c17-42 116-52 154 3l11 45-19 8-8-33c-27-27-88-27-116 0l-8 33-24-8z" fill="url(#armor)" stroke="#e8bd58" stroke-width="4"></path>
+<path d="M211 127c34-23 91-23 125 0l-8 70c-18 23-39 34-56 34-18 0-41-12-57-35z" fill="#17291f" stroke="#e8bd58" stroke-width="3"></path>
+<path d="M223 151h101l-7 31h-86z" fill="#07120d" stroke="#57d38c" stroke-width="3"></path>
+<path d="M215 224l-45 42-24 128 42 21 26-90 14 115h94l15-116 25 91 43-21-28-128-45-42-22 31h-73z" fill="url(#armor)" stroke="#e8bd58" stroke-width="4"></path>
+<path d="M226 248h91l15 171h-120z" fill="#1d3b2c" stroke="#57d38c" stroke-width="3"></path>
+<path d="M238 273h68v52h-68z" fill="#10261c" stroke="#e8bd58" stroke-width="3"></path>
+<path d="M248 290h48M248 305h48" stroke="#57d38c" stroke-linecap="round" stroke-width="4"></path>
+<path d="M216 417h108l32 167h-55l-31-117-25 117h-57z" fill="#12251b" stroke="#e8bd58" stroke-width="4"></path>
+<path d="M201 580h57l-8 31h-83l5-17zM297 580h57l28 14 5 17h-84z" fill="#07120d" stroke="#e8bd58" stroke-width="4"></path>
+<circle cx="272" cy="156" fill="#ffdf88" filter="url(#softGlow)" r="6"></circle>
+</svg>
+<div class="hero-badge b1"><strong>Art. 111</strong>Ausente</div>
+<div class="hero-badge b2"><strong>Art. 112</strong>Desertor</div>
+<div class="hero-badge b3"><strong>Art. 113</strong>Desaparecido</div>
+<div class="hero-badge b4"><strong>Art. 114</strong>Extraviado</div>
+</div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="art111" data-title="Art. 111 — ausente">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">SEÇÃO IV • ART. 111</span><h2>Do ausente</h2><p>A lei exige um prazo superior a 24 horas consecutivas e uma das duas condutas expressamente descritas.</p></div>
+        <div class="law-box"><strong>Art. 111 -</strong> É considerado ausente o militar que, por <mark>mais de 24 (vinte e quatro) horas consecutivas</mark>:<span class="inciso"><strong>I -</strong> deixar de comparecer à sua Organização Policial-Militar sem comunicar qualquer motivo de impedimento;</span><span class="inciso"><strong>II -</strong> ausentar-se, sem licença, da Organização Policial-Militar onde deve permanecer.</span><span class="paragraph"><strong>Parágrafo único -</strong> Decorrido o prazo mencionado neste artigo, serão observadas as formalidades previstas na legislação específica.</span></div>
+        <div class="number-focus">
+          <article class="number-card"><strong>&gt; 24h</strong><span>O texto exige <b>mais de</b> 24 horas consecutivas.</span></article>
+          <article class="number-card"><strong>I</strong><span>Não comparece à OPM e não comunica motivo de impedimento.</span></article>
+          <article class="number-card"><strong>II</strong><span>Ausenta-se sem licença da OPM onde deve permanecer.</span></article>
+        </div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Literalidade decisiva</h3><p>O dispositivo não diz “24 horas”; diz <strong>mais de 24 horas consecutivas</strong>. Também não dispensa a verificação de uma das hipóteses dos incisos I ou II.</p></div></div>
+        <details style="margin-top:14px"><summary>O que acontece depois do prazo?</summary><div class="details-content">Decorrido o prazo do caput, devem ser observadas as formalidades previstas na legislação específica. O Estatuto não descreve, neste artigo, todas essas formalidades.</div></details>
+        <div class="article-tools"><button class="study-check" data-article="111" data-block="111-114" aria-pressed="false" type="button">Marcar art. 111 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="art112" data-title="Art. 112 — desertor">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">SEÇÃO IV • ART. 112</span><h2>Do desertor</h2><p>O Estatuto remete a caracterização da deserção à legislação pertinente.</p></div>
+        <div class="law-box"><strong>Art. 112 -</strong> O militar é considerado <mark>desertor</mark> nos casos previstos na <mark>legislação pertinente</mark>.</div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Atenção ao alcance do artigo</h3><p>O art. 112 não estabelece prazo próprio nem transforma automaticamente a situação de ausente em deserção. O enquadramento depende dos requisitos previstos na legislação pertinente.</p></div></div>
+        <div class="article-tools"><button class="study-check" data-article="112" data-block="111-114" aria-pressed="false" type="button">Marcar art. 112 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="comparacao1" data-title="Ausente versus desertor">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">COMPARAÇÃO</span><h2>Ausente × desertor</h2><p>Os institutos estão na mesma seção, mas possuem fundamentos legais diferentes.</p></div>
+        <div class="compare">
+          <article class="compare-card"><span class="tag">ART. 111</span><h3>Ausente</h3><p><strong>Mais de 24 horas consecutivas</strong>, com não comparecimento sem comunicação ou ausência sem licença da OPM.</p></article>
+          <div class="compare-vs">×</div>
+          <article class="compare-card gold"><span class="tag">ART. 112</span><h3>Desertor</h3><p>Caracterização nos casos previstos na <strong>legislação pertinente</strong>.</p></article>
+        </div>
+        <div class="formula">AUSENTE NÃO SIGNIFICA AUTOMATICAMENTE DESERTOR</div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="efeitos-desercao" data-title="Agregação e efeitos funcionais da deserção">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">COMPLEMENTO ESSENCIAL • ARTS. 106 E 144</span><h2>Agregação e consequências funcionais da deserção</h2><p>O Estatuto distingue o oficial, a praça com estabilidade assegurada e a praça sem estabilidade. O momento da exclusão não é o mesmo para todos.</p></div>
+
+        <div class="callout alert"><div class="callout-icon">!</div><div><h3>Bloco complementar</h3><p>Os arts. 111 a 114 definem as situações especiais. Para compreender a consequência funcional da deserção, é indispensável ler conjuntamente o <strong>art. 106, § 1º, I, “g” e “h”</strong>, e o <strong>art. 144</strong>.</p></div></div>
+
+        <div class="law-box" style="margin-top:20px"><strong>Art. 106, § 1º -</strong> O policial-militar deve ser agregado quando:<span class="inciso"><strong>I -</strong> for afastado temporariamente do serviço por motivo de:</span><span class="inciso"><strong>g)</strong> haver-se esgotado o prazo que caracteriza o crime de deserção previsto no Código Penal Militar, <mark>se oficial ou praça com estabilidade assegurada</mark>;</span><span class="inciso"><strong>h)</strong> como desertor, ter-se apresentado voluntariamente ou ter sido capturado e reincluído, <mark>a fim de se ver processado</mark>;</span></div>
+
+        <div class="law-box" style="margin-top:20px"><strong>Art. 144 -</strong> A deserção do militar acarreta uma <mark>interrupção do serviço militar</mark>, com a conseqüente <mark>demissão ex officio para o oficial</mark>, ou <mark>exclusão do serviço ativo para a praça</mark>.<span class="paragraph"><strong>§ 1º -</strong> A demissão do oficial ou a exclusão da praça com estabilidade assegurada processar-se-á após <mark>01 (um) ano de agregação</mark>, se não houver captura ou apresentação voluntária antes do prazo.</span><span class="paragraph"><strong>§ 2º -</strong> A praça sem estabilidade assegurada será <mark>automaticamente excluída</mark> após oficialmente declarada desertora.</span><span class="paragraph"><strong>§ 3º -</strong> O militar desertor que for capturado ou que se apresentar voluntariamente depois de haver sido demitido ou excluído será <mark>reincluído no serviço ativo, mediante parecer da JMS</mark>, e a seguir <mark>agregado para se ver processar</mark>.</span><span class="paragraph"><strong>§ 4º -</strong> A reinclusão em definitivo do militar, de que trata o parágrafo anterior, dependerá da <mark>sentença do Conselho de Justiça</mark>.</span></div>
+
+        <div class="grid-3" style="margin-top:18px">
+          <article class="card"><div class="card-icon">OF</div><h3>Oficial</h3><p>Consumado o prazo da deserção, é <strong>agregado</strong>. A consequência funcional é a <strong>demissão ex officio</strong>, processada após <strong>1 ano de agregação</strong>, se não houver captura ou apresentação voluntária antes.</p><div class="micro">ART. 106, § 1º, I, “G” + ART. 144, CAPUT E § 1º</div></article>
+          <article class="card"><div class="card-icon">PE</div><h3>Praça com estabilidade</h3><p>Consumado o prazo da deserção, é <strong>agregada</strong>. A consequência funcional é a <strong>exclusão do serviço ativo</strong>, processada após <strong>1 ano de agregação</strong>, se não houver captura ou apresentação voluntária antes.</p><div class="micro">ART. 106, § 1º, I, “G” + ART. 144, CAPUT E § 1º</div></article>
+          <article class="card"><div class="card-icon">PS</div><h3>Praça sem estabilidade</h3><p>Não aguarda um ano de agregação para a exclusão inicial. Será <strong>automaticamente excluída</strong> após ser oficialmente declarada desertora.</p><div class="micro">ART. 144, § 2º</div></article>
+        </div>
+
+        <table class="cheat-table" style="margin-top:18px">
+          <thead><tr><th>Categoria</th><th>Situação inicial</th><th>Consequência funcional</th><th>Momento</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Oficial</strong></td><td>Agregação após esgotado o prazo da deserção</td><td>Demissão ex officio</td><td>Após 1 ano de agregação, se não houver captura ou apresentação voluntária antes</td></tr>
+            <tr><td><strong>Praça com estabilidade</strong></td><td>Agregação após esgotado o prazo da deserção</td><td>Exclusão do serviço ativo</td><td>Após 1 ano de agregação, se não houver captura ou apresentação voluntária antes</td></tr>
+            <tr><td><strong>Praça sem estabilidade</strong></td><td>Declaração oficial de deserção</td><td>Exclusão automática</td><td>Após oficialmente declarada desertora</td></tr>
+          </tbody>
+        </table>
+
+        <div class="logic-strip"><span class="token">OFICIAL OU PRAÇA ESTÁVEL</span><span class="arrow">→</span><span class="token">AGREGAÇÃO</span><span class="arrow">→</span><span class="token">1 ANO SEM CAPTURA/APRESENTAÇÃO</span><span class="arrow">→</span><span class="token">DEMISSÃO OU EXCLUSÃO</span></div>
+        <div class="logic-strip"><span class="token">PRAÇA SEM ESTABILIDADE</span><span class="arrow">→</span><span class="token">DECLARAÇÃO OFICIAL DE DESERÇÃO</span><span class="arrow">→</span><span class="token">EXCLUSÃO AUTOMÁTICA</span></div>
+
+        <div class="callout success" style="margin-top:16px"><div class="callout-icon">↩</div><div><h3>Captura ou apresentação depois da demissão ou exclusão</h3><p>O militar será <strong>reincluído no serviço ativo mediante parecer da JMS</strong> e, em seguida, <strong>agregado para se ver processar</strong>. A reinclusão definitiva depende da <strong>sentença do Conselho de Justiça</strong>.</p></div></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="art113" data-title="Art. 113 — desaparecido">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">SEÇÃO V • ART. 113</span><h2>Do desaparecimento</h2><p>A situação exige sujeito, circunstância, prazo e ausência de indícios de deserção.</p></div>
+        <div class="law-box"><strong>Art. 113 -</strong> É considerado desaparecido o <mark>militar da ativa</mark> que, no desempenho de <mark>qualquer serviço</mark>, em <mark>viagens</mark>, em <mark>operações militares</mark> ou em casos de <mark>calamidade pública</mark>, tiver paradeiro ignorado por <mark>mais de 08 (oito) dias consecutivos</mark>.<span class="paragraph"><strong>Parágrafo único -</strong> A situação de desaparecido só será considerada quando <mark>não houver indícios de deserção</mark>.</span></div>
+        <div class="grid-4" style="margin-top:18px">
+          <article class="card"><div class="card-icon">S</div><h3>Serviço</h3><p>No desempenho de qualquer serviço.</p></article>
+          <article class="card"><div class="card-icon">V</div><h3>Viagem</h3><p>Em viagens.</p></article>
+          <article class="card"><div class="card-icon">O</div><h3>Operação</h3><p>Em operações militares.</p></article>
+          <article class="card"><div class="card-icon">C</div><h3>Calamidade</h3><p>Em casos de calamidade pública.</p></article>
+        </div>
+        <div class="truth-grid">
+          <article class="truth-card"><strong>Requisito temporal</strong><p>Paradeiro ignorado por <b>mais de 8 dias consecutivos</b>.</p></article>
+          <article class="truth-card"><strong>Condição negativa</strong><p>A classificação somente existe quando <b>não houver indícios de deserção</b>.</p></article>
+        </div>
+        <div class="article-tools"><button class="study-check" data-article="113" data-block="111-114" aria-pressed="false" type="button">Marcar art. 113 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="comparacao2" data-title="Desertor versus desaparecido">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">COMPARAÇÃO ESSENCIAL</span><h2>Desertor × desaparecido</h2><p>O Estatuto apresenta critérios diferentes para cada situação.</p></div>
+        <div class="compare">
+          <article class="compare-card"><span class="tag">ESTATUTO • ART. 112</span><h3>Desertor</h3><p>O militar é considerado desertor nos casos previstos na <strong>legislação pertinente</strong>.</p></article>
+          <div class="compare-vs">×</div>
+          <article class="compare-card gold"><span class="tag">ESTATUTO • ART. 113</span><h3>Desaparecido</h3><p>O <strong>militar da ativa</strong>, nas circunstâncias expressamente previstas, permanece com <strong>paradeiro ignorado por mais de oito dias consecutivos</strong>, desde que <strong>não haja indícios de deserção</strong>.</p></article>
+        </div>
+        <div class="formula">ART. 112: REMISSÃO À LEGISLAÇÃO PERTINENTE • ART. 113: REQUISITOS EXPRESSOS NO ESTATUTO</div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Regra que elimina a dúvida</h3><p>Havendo <strong>indícios de deserção</strong>, o Estatuto impede o reconhecimento da situação de desaparecido. Portanto, o prazo isolado não resolve a classificação: é indispensável analisar a causa e as circunstâncias.</p></div></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="art114" data-title="Art. 114 — extraviado">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">SEÇÃO V • ART. 114</span><h2>Do extravio</h2><p>O extravio pressupõe que o militar já esteja desaparecido na forma do artigo anterior.</p></div>
+        <div class="law-box"><strong>Art. 114 -</strong> O militar que, <mark>na forma do artigo anterior</mark>, permanecer desaparecido por <mark>mais de 30 (trinta) dias</mark>, será <mark>oficialmente considerado extraviado</mark>.</div>
+        <div class="timeline" style="margin-top:18px">
+          <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><h3>Preencher o art. 113</h3><p>Militar da ativa, nas circunstâncias legais, com paradeiro ignorado por mais de oito dias consecutivos e sem indícios de deserção.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><h3>Permanecer desaparecido</h3><p>A condição deve persistir por <strong>mais de 30 dias</strong>.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><h3>Extraviado</h3><p>O militar será <strong>oficialmente considerado extraviado</strong>.</p></div></div>
+        </div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Não corte a remissão</h3><p>A expressão <strong>“na forma do artigo anterior”</strong> impede tratar qualquer pessoa com paradeiro ignorado por mais de 30 dias como extraviada segundo este Estatuto.</p></div></div>
+        <div class="article-tools"><button class="study-check" data-article="114" data-block="111-114" aria-pressed="false" type="button">Marcar art. 114 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="art115" data-title="Art. 115 — desligamento ou exclusão">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">CAPÍTULO II • ART. 115</span><h2>Desligamento ou exclusão do serviço ativo</h2><p>O dispositivo enumera as causas de desligamento e define a autoridade responsável pelo ato.</p></div>
+        <div class="law-box"><strong>Art. 115 -</strong> O desligamento ou exclusão do serviço ativo da Polícia Militar será em conseqüência de:<span class="inciso"><strong>I -</strong> transferência para a reserva remunerada;</span><span class="inciso"><strong>II -</strong> demissão;</span><span class="inciso"><strong>III -</strong> reforma;</span><span class="inciso"><strong>IV -</strong> perda do posto e da patente;</span><span class="inciso"><strong>V -</strong> licenciamento;</span><span class="inciso"><strong>VI -</strong> exclusão a bem da disciplina;</span><span class="inciso"><strong>VII -</strong> deserção;</span><span class="inciso"><strong>VIII -</strong> falecimento;</span><span class="inciso"><strong>IX -</strong> extravio, após conclusão do IPM.</span><span class="paragraph"><strong>Parágrafo único -</strong> O desligamento do serviço ativo será processado após a expedição do ato do Governador do Estado ou da autoridade à qual tenham sido delegados poderes para isso.</span></div>
+        <div class="law-sequence"><article class="sequence-card"><small>Inciso IX</small><strong>Conclusão do IPM</strong><p>O extravio somente produz o efeito previsto neste artigo após a conclusão do inquérito.</p></article><article class="sequence-card"><small>Parágrafo único</small><strong>Expedição do ato</strong><p>O desligamento depende de ato da autoridade competente.</p></article><article class="sequence-card"><small>Competência</small><strong>Possibilidade de delegação</strong><p>O Estatuto admite que os poderes sejam delegados a outra autoridade.</p></article></div>
+        <div class="logic-strip"><span class="token">EXTRAVIO</span><span class="arrow">→</span><span class="token">CONCLUSÃO DO IPM</span><span class="arrow">→</span><span class="token">ATO DA AUTORIDADE COMPETENTE</span><span class="arrow">→</span><span class="token">DESLIGAMENTO</span></div>
+        <div class="article-tools"><button class="study-check" data-article="115" data-block="111-114" aria-pressed="false" type="button">Marcar art. 115 como estudado</button></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="efeitos-extravio" data-title="Agregação e efeitos funcionais do extravio">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">COMPLEMENTO ESSENCIAL • ARTS. 106, 146 E 147</span><h2>Agregação e consequências do extravio</h2><p>O desaparecimento superior a trinta dias conduz ao extravio; o extravio oficialmente reconhecido conduz à agregação e pode resultar em exclusão posterior.</p></div>
+
+        <div class="law-box"><strong>Art. 106, § 1º -</strong> O policial-militar deve ser agregado quando:<span class="inciso"><strong>I -</strong> for afastado temporariamente do serviço por motivo de:</span><span class="inciso"><strong>f)</strong> <mark>ter sido considerado oficialmente extraviado</mark>;</span></div>
+
+        <div class="law-box" style="margin-top:20px"><strong>Art. 146 -</strong> O extravio do militar da ativa acarreta a <mark>interrupção do serviço militar</mark> com o conseqüente <mark>afastamento temporário do serviço ativo</mark>, a partir da data em que o mesmo for oficialmente considerado extraviado.<span class="paragraph"><strong>§ 1º -</strong> A exclusão do serviço ativo será feita <mark>06 (seis) meses após a agregação por motivo de extravio</mark>.</span><span class="paragraph"><strong>§ 2º -</strong> Em caso de naufrágio, sinistro aéreo, catástrofe, calamidade pública e outros acidentes oficialmente reconhecidos, o extravio ou desaparecimento do militar da ativa será considerado como falecimento, para fins deste Estatuto, tão logo sejam esgotados os prazos máximos de possível sobrevivência ou quando se dêem por encerradas as providências de salvamento.</span></div>
+
+        <div class="law-box" style="margin-top:20px"><strong>Art. 147 -</strong> O reaparecimento do militar extraviado ou desaparecido, desligado do serviço ativo, resulta em sua <mark>reinclusão mediante parecer da JMS</mark> e <mark>nova agregação</mark>, enquanto se apuram as causas que deram origem ao seu afastamento.<span class="paragraph"><strong>Parágrafo único -</strong> O militar reaparecido será submetido ao Conselho de Justificação ou Conselho de Disciplina, por decisão do Comandante-Geral, se assim julgar necessário.</span></div>
+
+        <div class="timeline" style="margin-top:18px">
+          <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><h3>Mais de 30 dias desaparecido</h3><p>Preenchidos os requisitos do art. 113, o militar será oficialmente considerado extraviado pelo art. 114.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><h3>Agregação</h3><p>O reconhecimento oficial do extravio é hipótese de agregação prevista no art. 106, § 1º, I, “f”.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><h3>Afastamento temporário</h3><p>O extravio interrompe o serviço militar e produz afastamento temporário do serviço ativo.</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot">4</div><div class="timeline-content"><h3>Exclusão após seis meses</h3><p>A exclusão do serviço ativo ocorre <strong>seis meses após a agregação por motivo de extravio</strong>, e não simplesmente seis meses após o desaparecimento.</p></div></div>
+        </div>
+
+        <div class="formula">DESAPARECIDO POR MAIS DE 30 DIAS → EXTRAVIADO → AGREGAÇÃO → 6 MESES APÓS A AGREGAÇÃO → EXCLUSÃO DO SERVIÇO ATIVO</div>
+        <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Pegadinha de prazo</h3><p>O prazo de <strong>seis meses</strong> do art. 146, § 1º, é contado <strong>após a agregação por motivo de extravio</strong>. Não é contado do primeiro dia do desaparecimento nem do oitavo dia.</p></div></div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="mapa" data-title="Mapa de memorização">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">MEMORIZAÇÃO</span><h2>Dois caminhos jurídicos diferentes</h2><p>O prazo de ausência não deve ser misturado com a sequência desaparecido–extraviado.</p></div>
+        <div class="dual-track">
+          <article class="track"><h3>Trilha 1 • Ausência e deserção</h3>
+            <div class="track-step"><b>24</b><p><strong>Mais de 24 horas consecutivas</strong> + hipótese do art. 111 → ausente.</p></div>
+            <div class="track-step"><b>112</b><p><strong>Deserção</strong> → reconhecimento nos casos previstos na legislação pertinente.</p></div>
+          </article>
+          <article class="track"><h3>Trilha 2 • Desaparecimento e extravio</h3>
+            <div class="track-step"><b>8</b><p><strong>Mais de 8 dias consecutivos</strong> + paradeiro ignorado + circunstâncias do art. 113 + ausência de indícios de deserção → desaparecido.</p></div>
+            <div class="track-step"><b>30</b><p><strong>Mais de 30 dias permanecendo desaparecido</strong> → oficialmente extraviado.</p></div>
+            <div class="track-step"><b>6M</b><p><strong>Seis meses após a agregação por extravio</strong> → exclusão do serviço ativo.</p></div>
+          </article>
+        </div>
+        <div class="formula">&gt; 24H = AUSENTE • DESERÇÃO = LEGISLAÇÃO PERTINENTE • &gt; 8 DIAS NAS HIPÓTESES DO ART. 113 = DESAPARECIDO • &gt; 30 DIAS DESAPARECIDO = EXTRAVIADO</div>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="aplicacao" data-title="Identifique a situação">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">APLICAÇÃO</span><h2>Identifique a situação jurídica</h2><p>Selecione uma hipótese e confira o dispositivo correspondente.</p></div>
+        <div class="scenario-buttons">
+          <button class="scenario-btn" type="button" data-title="Art. 111 — ausente" data-text="Mais de 24 horas consecutivas sem comparecimento à OPM e sem comunicação de motivo de impedimento enquadram a hipótese do inciso I."><strong>Não compareceu e não comunicou</strong><span>O prazo superior a 24 horas já transcorreu.</span></button>
+          <button class="scenario-btn" type="button" data-title="Art. 112 — desertor" data-text="O art. 112 não define prazo próprio: o militar é considerado desertor nos casos previstos na legislação pertinente. A situação de ausente do art. 111 não gera deserção automática."><strong>Possível situação de deserção</strong><span>Exige análise da legislação pertinente.</span></button>
+          <button class="scenario-btn" type="button" data-title="Art. 113 — desaparecido" data-text="Militar da ativa em operação militar, com paradeiro ignorado por mais de oito dias consecutivos e sem indícios de deserção, é considerado desaparecido."><strong>Paradeiro ignorado em operação</strong><span>Mais de 8 dias e sem indícios de deserção.</span></button>
+          <button class="scenario-btn" type="button" data-title="Art. 114 — extraviado" data-text="O militar que, na forma do art. 113, permanecer desaparecido por mais de trinta dias será oficialmente considerado extraviado."><strong>Persistência do desaparecimento</strong><span>Mais de 30 dias na condição legal.</span></button>
+          <button class="scenario-btn" type="button" data-title="Arts. 106 e 144 — oficial ou praça estável desertora" data-text="Esgotado o prazo da deserção, o oficial ou a praça com estabilidade assegurada é agregado. A demissão do oficial ou a exclusão da praça estável processa-se após um ano de agregação, se não houver captura ou apresentação voluntária antes."><strong>Deserção de oficial ou praça estável</strong><span>Agregação antes da consequência funcional definitiva.</span></button>
+          <button class="scenario-btn" type="button" data-title="Arts. 106 e 146 — extravio" data-text="O militar oficialmente considerado extraviado deve ser agregado. A exclusão do serviço ativo será feita seis meses após a agregação por motivo de extravio."><strong>Extravio oficialmente reconhecido</strong><span>Agregação e posterior prazo de seis meses.</span></button>
+        </div>
+        <div class="scenario-result" id="scenarioResult" aria-live="polite"><small>Resultado</small><h3>Selecione uma situação</h3><p>O artigo e a regra correspondente aparecerão aqui.</p></div>
+      </div>
+    </section>
+
+    <section data-study-block="shared" class="section panel" id="quiz" data-title="Treino CEBRASPE">
+      <div class="panel-body">
+        <div class="section-heading"><span class="index">TREINO CEBRASPE • MISSÃO FINAL</span><h2>20 questões de certo ou errado</h2><p>Resolva cada item e escolha se deseja ler o comentário completo ou avançar para a próxima questão.</p></div>
+        <div class="quiz-brief"><strong>Regra de pontuação</strong><p>Acerto: +1 ponto • erro: −1 ponto • em branco: 0. Para cumprir a missão, alcance pelo menos 12 acertos (60%).</p></div>
+        <div class="quiz-toolbar"><div class="score">Pontuação líquida: <strong id="scoreValue">0</strong>/20</div><button class="btn btn-secondary" id="resetQuiz" type="button">Reiniciar</button><div class="quiz-stats" id="quizStats">Acertos: 0 • Erros: 0 • Em branco: 0 • Pendentes: 20</div><div class="quiz-progress" aria-label="Progresso do simulado"><div class="quiz-progress-row"><span>Questões respondidas</span><strong id="quizProgressText">0/20</strong></div><div class="progress-track"><div class="progress-bar" id="quizProgressBar"></div></div></div></div>
+        <div class="quiz-list" id="quizList"></div>
+        <aside class="mission-result" id="quizResult" aria-live="polite" hidden></aside>
+        <details style="margin-top:18px"><summary>Flashcards de memorização</summary><div class="details-content"><div class="flash-grid">
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Quando o militar é considerado ausente?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 111</small><h3>Após mais de 24 horas consecutivas, em uma das hipóteses dos incisos I ou II.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Quem define os casos de deserção?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 112</small><h3>A legislação pertinente.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>O extravio desliga automaticamente o militar?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 115, IX</small><h3>Não. O desligamento por extravio exige a conclusão do IPM.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>O ato de desligamento pode ser delegado?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 115, parágrafo único</small><h3>Sim. O ato pode ser expedido pelo governador ou por autoridade com poderes delegados.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Prazo do desaparecimento?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 113</small><h3>Mais de 8 dias consecutivos.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Condição negativa do art. 113?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Parágrafo único</small><h3>Não haver indícios de deserção.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Prazo para extravio?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 114</small><h3>Mais de 30 dias permanecendo desaparecido na forma do art. 113.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Todo ausente é desertor?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Arts. 111 e 112</small><h3>Não automaticamente. A deserção depende da legislação pertinente.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Oficial desertor é agregado?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 106, § 1º, I, “g”</small><h3>Sim, após esgotado o prazo que caracteriza a deserção.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Praça sem estabilidade aguarda 1 ano?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 144, § 2º</small><h3>Não. É automaticamente excluída após oficialmente declarada desertora.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Quando ocorre a exclusão por extravio?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 146, § 1º</small><h3>Seis meses após a agregação por motivo de extravio.</h3></div></div></article>
+          <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Reinclusão definitiva do desertor?</h3><span class="flash-hint">Virar cartão</span></div><div class="flash-face flash-back"><small>Art. 144, § 4º</small><h3>Depende da sentença do Conselho de Justiça.</h3></div></div></article>
+        </div></div></details>
+      </div>
+    </section>
+
+    <section data-study-block="111-114" class="section panel" id="encerramento" data-title="Conclusão">
+      <div class="footer-card">
+        <strong>Trilha de estudo concluída</strong>
+        <p>Lei seca, esquemas de fixação, situações práticas e treino CEBRASPE para consolidar os pontos estudados.</p>
+        <div class="signature">Curso Prof. <span>Thiago Oliveira</span> • @PROFTHOLIVEIRA</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const toast = $('#toast');
+  const storage = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+    remove(key) { try { localStorage.removeItem(key); } catch {} }
+  };
+  function showToast(message) {
+    toast.textContent = message; toast.classList.add('show');
+    clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove('show'), 2100);
+  }
+  const savedTheme = storage.get('pmma-estatuto-111-114-theme');
+  if (savedTheme) root.dataset.theme = savedTheme;
+  function toggleTheme() {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    storage.set('pmma-estatuto-111-114-theme', root.dataset.theme);
+    showToast(root.dataset.theme === 'dark' ? 'Tema escuro ativado' : 'Tema claro ativado');
+  }
+  $('#themeBtn').addEventListener('click', toggleTheme);
+
+  const sidebar = $('#sidebar');
+  const menuBtn = $('#menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('.nav-link').forEach(link => link.addEventListener('click', () => { sidebar.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0;
+    $('#progressBar').style.width = pct + '%'; $('#progressText').textContent = Math.round(pct) + '%';
+  }
+  addEventListener('scroll', updateProgress, {passive:true}); addEventListener('resize', updateProgress); updateProgress();
+
+  const sections = $$('.section[id]');
+  const navLinks = $$('.nav-link');
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + visible.target.id));
+  }, {rootMargin:'-28% 0px -58% 0px', threshold:[0,.15,.4]});
+  sections.forEach(section => observer.observe(section));
+
+  const searchInput = $('#searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    sections.forEach((section,index) => { if (index === 0) return; section.classList.toggle('hidden-search', !!q && !section.textContent.toLowerCase().includes(q)); });
+  });
+
+  $('#expandBtn').addEventListener('click', () => {
+    const items = $$('details'); const shouldOpen = items.some(item => !item.open);
+    items.forEach(item => item.open = shouldOpen); showToast(shouldOpen ? 'Explicações abertas' : 'Explicações recolhidas');
+  });
+  $('#printBtn').addEventListener('click', () => window.print());
+
+  $$('.scenario-btn').forEach(button => button.addEventListener('click', () => {
+    $$('.scenario-btn').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    $('#scenarioResult').innerHTML = `<small>Resultado</small><h3>${button.dataset.title}</h3><p>${button.dataset.text}</p>`;
+  }));
+
+
+  const blockArticleTotals = {'33-38': 6, '111-114': 5};
+  const articleToBlock = {art33:'33-38',art34:'33-38',art35:'33-38',art36:'33-38',art37:'33-38',art38:'33-38',inicio:'111-114',art111:'111-114',art112:'111-114',comparacao1:'111-114','efeitos-desercao':'111-114',art113:'111-114',comparacao2:'111-114',art114:'111-114',art115:'111-114','efeitos-extravio':'111-114',mapa:'111-114',aplicacao:'111-114',quiz:'111-114',encerramento:'111-114'};
+  const completedArticles = JSON.parse(storage.get('pmma-estatuto-completed-articles') || '{}');
+  let activeBlock = null;
+
+  function updateBlockProgress() {
+    Object.entries(blockArticleTotals).forEach(([block,total]) => {
+      const articles = block === '33-38' ? ['33','34','35','36','37','38'] : ['111','112','113','114','115'];
+      const completed = articles.filter(article => completedArticles[article]).length;
+      $$(`[data-block-progress-text="${block}"]`).forEach(el => el.textContent = `${completed}/${total}`);
+      $$(`[data-block-progress-fill="${block}"]`).forEach(el => el.style.width = `${completed / total * 100}%`);
+    });
+  }
+
+  function setBlock(block, target, shouldScroll=true) {
+    activeBlock = block === 'home' ? null : block;
+    $$('[data-study-block]').forEach(section => section.hidden = !activeBlock || (section.dataset.studyBlock !== activeBlock && section.dataset.studyBlock !== 'shared'));
+    $$('.block-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.block === (activeBlock || 'home')));
+    $$('[data-block-card]').forEach(card => card.classList.toggle('active', card.dataset.blockCard === activeBlock));
+    $$('.nav-group').forEach(group => group.classList.toggle('inactive', !!activeBlock && group.dataset.block !== activeBlock));
+    storage.set('pmma-estatuto-active-block', activeBlock || 'home');
+    if (shouldScroll) {
+      const defaultTarget = activeBlock === '33-38' ? 'art33' : activeBlock === '111-114' ? 'inicio' : 'blocos';
+      const destination = document.getElementById(target || defaultTarget);
+      if (destination) setTimeout(() => destination.scrollIntoView({behavior:'smooth',block:'start'}), 20);
+    }
+    updateProgress();
+  }
+
+  $$('.choose-block,.block-tab').forEach(button => button.addEventListener('click', () => setBlock(button.dataset.block, button.dataset.target)));
+  $$('.direct-link,.nav-link[data-block]').forEach(link => link.addEventListener('click', () => setBlock(link.dataset.block, null, false)));
+
+  $$('.study-check').forEach(button => {
+    const article = button.dataset.article;
+    const paint = () => {
+      const done = !!completedArticles[article];
+      button.setAttribute('aria-pressed', String(done));
+      button.textContent = done ? `Art. ${article} estudado` : `Marcar art. ${article} como estudado`;
+    };
+    paint();
+    button.addEventListener('click', () => {
+      completedArticles[article] = !completedArticles[article];
+      storage.set('pmma-estatuto-completed-articles', JSON.stringify(completedArticles));
+      paint(); updateBlockProgress();
+    });
+  });
+  updateBlockProgress();
+
+  const initialHash = location.hash.slice(1);
+  const hashBlock = articleToBlock[initialHash];
+  const savedBlock = storage.get('pmma-estatuto-active-block');
+  setBlock(hashBlock || (savedBlock && savedBlock !== 'home' ? savedBlock : 'home'), null, false);
+
+
+  const quizData = [
+    {
+      topic:`Situação do militar em relação ao cargo`,
+      base:`art. 33 do Estatuto da PMMA`,
+      q:`Para que o militar nomeado ou designado para exercer determinado cargo seja considerado efetivo, ele deverá satisfazer, cumulativamente, aos requisitos do grau hierárquico, do quadro e da especialização; caso desempenhe as obrigações do cargo sem satisfazer a esses requisitos, sua situação será interina.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item está de acordo com os incisos I e II do art. 33.</p><p>O Estatuto estabelece duas situações distintas do servidor militar em relação ao cargo:</p><ul><li>Efetivo: o militar foi nomeado ou designado para o cargo e satisfaz aos requisitos do grau hierárquico, do quadro e da especialização.</li><li>Interino: o militar desempenha as obrigações do cargo sem satisfazer aos requisitos previstos para a situação de efetivo.</li></ul><p>A enumeração legal utiliza a conjunção “e”, indicando que os requisitos do grau hierárquico, do quadro e da especialização devem ser atendidos conjuntamente para a caracterização da situação de efetivo.</p><p>O ponto central da questão é que a palavra “interino” não significa simplesmente que o exercício será temporário. Para os fins específicos do art. 33, interino é o militar que desempenha as obrigações do cargo sem satisfazer aos requisitos previstos no inciso I.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se o cargo exigir determinado grau hierárquico, determinado quadro e determinada especialização, o militar que reunir esses requisitos e for nomeado ou designado estará na situação de efetivo. Se desempenhar as obrigações do mesmo cargo sem satisfazer aos requisitos legais, estará na situação de interino.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 33, I e II`
+    },
+    {
+      topic:`Designação na falta de militar qualificado`,
+      base:`art. 34 do Estatuto da PMMA`,
+      q:`A falta de militar qualificado autoriza a designação de outro militar de posto ou graduação inferior para o exercício da função, podendo a Administração, diante da necessidade do serviço, afastar a precedência hierárquica.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item apresenta corretamente a possibilidade de designação de militar de posto ou graduação inferior, mas erra ao afirmar que a precedência hierárquica poderá ser afastada.</p><p>O art. 34 estabelece os seguintes elementos:</p><ul><li>deve existir falta de militar qualificado para a função;</li><li>poderá ser designado outro militar de posto ou graduação inferior;</li><li>deverá ser obedecida a precedência hierárquica.</li></ul><p>A expressão “poderá ser designado” demonstra que a designação é uma possibilidade autorizada pelo Estatuto. Entretanto, a parte final do dispositivo impõe a observância da precedência hierárquica.</p><p>A necessidade do serviço não foi apresentada pela lei como fundamento para desconsiderar essa exigência. Logo, o item ampliou indevidamente a autorização legal ao admitir o afastamento da precedência hierárquica.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Na inexistência de militar qualificado para determinada função, poderá ser designado outro militar de posto ou graduação inferior. Ao realizar essa designação, porém, a autoridade deverá respeitar a precedência hierárquica, não podendo afastá-la somente sob a justificativa genérica de necessidade do serviço.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 34`
+    },
+    {
+      topic:`Função policial-militar em estabelecimentos de ensino`,
+      base:`art. 35 do Estatuto da PMMA`,
+      q:`Tanto o militar da ativa que seja instrutor ou aluno de estabelecimento de ensino das Forças Armadas ou de outra corporação militar, no País ou no exterior, quanto o que seja instrutor ou aluno de outro estabelecimento de ensino somente será considerado no exercício de função policial-militar se o estabelecimento for de interesse da Polícia Militar, assim reconhecido pelo Comandante-Geral.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item igualou duas hipóteses que recebem tratamentos diferentes nos incisos II e III do art. 35.</p><p>O inciso II considera no exercício de função policial-militar o militar da ativa que seja instrutor ou aluno de estabelecimento de ensino:</p><ul><li>das Forças Armadas; ou</li><li>de outras corporações militares;</li><li>localizado no País ou no exterior.</li></ul><p>Para essa hipótese, o inciso II não exige expressamente o reconhecimento do Comandante-Geral.</p><p>O inciso III trata dos instrutores ou alunos de outros estabelecimentos de ensino. Nessa segunda hipótese, o Estatuto exige que o estabelecimento:</p><ul><li>seja de interesse da Polícia Militar; e</li><li>seja assim reconhecido pelo Comandante-Geral.</li></ul><p>A incorreção decorre do emprego da expressão “tanto [...] quanto”, que estendeu a exigência do inciso III à hipótese distinta do inciso II.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O militar da ativa que seja aluno de estabelecimento de ensino de outra corporação militar no exterior enquadra-se no inciso II. Já a participação como aluno em outro estabelecimento de ensino dependerá do interesse da Polícia Militar e do respectivo reconhecimento pelo Comandante-Geral, conforme o inciso III.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 35, II e III`
+    },
+    {
+      topic:`Cessão e liberação do militar da ativa`,
+      base:`art. 36 do Estatuto da PMMA`,
+      q:`Embora a requisição ou o pedido de cessão para os órgãos relacionados no art. 36 seja considerado para todos os efeitos legais, a liberação do militar constitui competência exclusiva e indelegável do Chefe do Executivo.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>A primeira parte do item está correta: conforme o § 1º, a requisição ou o pedido de cessão do militar da ativa para os órgãos relacionados no art. 36 é considerado para todos os efeitos legais.</p><p>O erro está na afirmação de que a competência do Chefe do Executivo seria exclusiva e indelegável.</p><p>O § 2º estabelece expressamente que:</p><ul><li>compete ao Chefe do Executivo liberar o militar para os casos previstos no artigo;</li><li>o Chefe do Executivo poderá delegar essa competência para autoridade diversa.</li></ul><p>Em questões CEBRASPE, é necessário examinar a proposição inteira. Ainda que a primeira informação esteja correta, a inclusão de uma conclusão incompatível com o § 2º torna todo o item errado.</p><p>Também é importante observar que o § 1º exige respeito ao número de vagas destinadas aos respectivos órgãos no Quadro de Organização, fixadas pelo Comandante Geral da Corporação.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>A liberação do militar para servir em um dos órgãos relacionados no art. 36 é competência do Chefe do Executivo. Contudo, o próprio Estatuto autoriza expressamente que essa competência seja delegada a outra autoridade.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 36, §§ 1º e 2º`
+    },
+    {
+      topic:`Disposição e exercício de função de natureza civil`,
+      base:`arts. 37 e 38 do Estatuto da PMMA`,
+      q:`Enquanto estiver nomeado ou designado para exercer cargo ou função em qualquer dos órgãos relacionados no art. 36, o policial militar da ativa não poderá passar à disposição de outro órgão; além disso, será considerado no exercício de função de natureza civil o policial militar nomeado para cargo ou função não catalogado nos arts. 35 e 36, bem como aquele que exceder as vagas existentes nos quadros de organização.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item reúne corretamente duas regras complementares dos arts. 37 e 38.</p><p>O art. 37 estabelece uma vedação: enquanto estiver nomeado ou designado para cargo ou função em um dos órgãos relacionados no art. 36, o policial militar da ativa não poderá passar à disposição de outro órgão.</p><p>O art. 38 determina que serão considerados no exercício de função de natureza civil:</p><ul><li>os policiais militares nomeados para função ou cargo não catalogados nos arts. 35 e 36; e</li><li>os policiais militares que excederem as vagas existentes nos quadros de organização.</li></ul><p>A expressão “bem como” demonstra que o art. 38 contempla duas hipóteses. Não se exige que o militar esteja simultaneamente em cargo não catalogado e excedendo o número de vagas. Cada uma dessas situações está abrangida pelo dispositivo.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se o policial militar da ativa estiver exercendo função em um dos órgãos relacionados no art. 36, ele não poderá, enquanto permanecer nessa condição, passar à disposição de outro órgão.</p><p>Por outro lado, se for nomeado para cargo não catalogado nos arts. 35 e 36, será considerado no exercício de função de natureza civil. A mesma classificação será aplicada ao policial militar excedente às vagas existentes nos quadros de organização.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Arts. 37 e 38`
+    },
+    {
+      topic:`Função prevista no Quadro de Organização`,
+      base:`art. 35 do Estatuto da PMMA`,
+      q:`O policial militar da ativa que estiver no exercício de função prevista no Quadro de Organização da Polícia Militar será considerado no exercício de função policial-militar, não dependendo esse enquadramento de reconhecimento adicional do Comandante-Geral.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item está de acordo com o inciso I do art. 35.</p><p>O dispositivo considera no exercício de função policial-militar os militares da ativa que estiverem no exercício de funções previstas no Quadro de Organização da Polícia Militar.</p><p>Nessa hipótese, o Estatuto não exige reconhecimento complementar do Comandante-Geral. Essa exigência aparece no inciso III, que trata de situação diferente: a atuação como instrutor ou aluno em outros estabelecimentos de ensino.</p><p>É necessário distinguir:</p><ul><li>Inciso I: exercício de função prevista no Quadro de Organização;</li><li>Inciso II: instrutor ou aluno de estabelecimento de ensino das Forças Armadas ou de outras corporações militares;</li><li>Inciso III: instrutor ou aluno de outro estabelecimento de ensino de interesse da Polícia Militar, assim reconhecido pelo Comandante-Geral;</li><li>Inciso IV: colocação à disposição dos órgãos expressamente indicados.</li></ul><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se um policial militar da ativa exercer função expressamente prevista no Quadro de Organização da Polícia Militar, ele estará abrangido diretamente pelo inciso I. Não será necessário aplicar a exigência de reconhecimento do Comandante-Geral prevista no inciso III, pois ela se refere a outra hipótese legal.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 35, I`
+    },
+    {
+      topic:`Órgãos de exercício de função militar`,
+      base:`art. 36 do Estatuto da PMMA`,
+      q:`O Estatuto inclui nessa relação o Gabinete de Segurança Institucional da Procuradoria-Geral de Justiça, o Gabinete de Segurança Institucional do Tribunal de Contas do Estado e a Diretoria de Segurança Institucional do Tribunal de Justiça do Estado do Maranhão.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item reproduz corretamente os incisos VIII, IX e X do art. 36.</p><p>A questão exige atenção às denominações utilizadas pelo Estatuto:</p><ul><li>na Procuradoria-Geral de Justiça, a lei menciona o Gabinete de Segurança Institucional;</li><li>no Tribunal de Contas do Estado, a lei também menciona o Gabinete de Segurança Institucional;</li><li>no Tribunal de Justiça, a previsão corresponde à Diretoria de Segurança Institucional.</li></ul><p>A banca pode alterar a denominação de um desses órgãos para tornar o item incorreto. Não se deve presumir que todas as instituições possuam um órgão com a mesma nomenclatura.</p><p>Também não se deve confundir o inciso III, que menciona o gabinete do Presidente do Tribunal de Justiça, com o inciso X, que contempla a Diretoria de Segurança Institucional do Tribunal de Justiça. As duas estruturas aparecem separadamente no art. 36.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O militar da ativa que esteja em serviço em qualquer das três estruturas indicadas nos incisos VIII, IX e X estará abrangido pela classificação prevista no caput do art. 36, observadas as demais regras do próprio artigo.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 36, VIII, IX e X`
+    },
+    {
+      topic:`Agregação do militar posto à disposição`,
+      base:`art. 36 do Estatuto da PMMA`,
+      q:`O militar colocado à disposição de um dos órgãos relacionados no art. 36 deverá ser agregado, ressalvado apenas aquele que já se encontrava à disposição desses órgãos na data da publicação da alteração legislativa.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item inverteu completamente a regra dos §§ 3º e 4º.</p><p>De acordo com o § 3º, ao militar posto à disposição dos órgãos relacionados no art. 36 não se aplica o instituto da agregação.</p><p>O § 4º estende essa mesma regra ao militar que já se encontrava à disposição de um dos órgãos mencionados no artigo até a data da publicação da lei.</p><p class="comment-conclusion">Portanto, não existe a distinção apresentada no item. A norma estabelece:</p><ul><li>para o militar colocado à disposição conforme a disciplina atual: não se aplica a agregação;</li><li>para o militar que já estava à disposição até a publicação da lei: também não se aplica a agregação.</li></ul><p>A expressão “ressalvado apenas” torna a proposição incorreta, pois transforma a regra geral de não aplicação da agregação em uma suposta exceção limitada aos militares anteriormente cedidos.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se um militar for colocado à disposição de órgão relacionado no art. 36, não será agregado por esse motivo. A mesma solução alcança o militar que já estava à disposição de um desses órgãos na data indicada pelo § 4º.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 36, §§ 3º e 4º`
+    },
+    {
+      topic:`Situação de ausente`,
+      base:`art. 111 do Estatuto da PMMA`,
+      q:`A situação de ausente estará caracterizada assim que o militar completar exatamente vinte e quatro horas consecutivas sem comparecer à sua Organização Policial-Militar e sem comunicar motivo de impedimento, devendo, a partir desse momento, ser observadas as formalidades previstas na legislação específica.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item erra ao afirmar que a situação de ausente estará caracterizada no momento em que forem completadas exatamente vinte e quatro horas.</p><p>O caput do art. 111 exige que a situação se prolongue por mais de vinte e quatro horas consecutivas. A expressão “mais de” não pode ser substituída por “vinte e quatro horas” ou por “a partir de vinte e quatro horas”.</p><p>Além do requisito temporal, o Estatuto apresenta duas hipóteses:</p><ul><li>deixar de comparecer à Organização Policial-Militar sem comunicar qualquer motivo de impedimento;</li><li>ausentar-se, sem licença, da Organização Policial-Militar onde deva permanecer.</li></ul><p>O parágrafo único determina que, decorrido o prazo mencionado no artigo, sejam observadas as formalidades da legislação específica. Essas formalidades não alteram o critério temporal estabelecido no caput.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se o período transcorrido for de exatamente vinte e quatro horas, ainda não terá sido ultrapassado o prazo exigido pelo art. 111. A caracterização estatutária depende de período superior a vinte e quatro horas consecutivas, juntamente com uma das condutas descritas nos incisos.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 111, caput, I e parágrafo único`
+    },
+    {
+      topic:`Desaparecimento e extravio`,
+      base:`arts. 113 e 114 do Estatuto da PMMA`,
+      q:`Para ser considerado desaparecido, o militar da ativa deverá estar com paradeiro ignorado por mais de oito dias consecutivos, em uma das circunstâncias previstas no Estatuto e sem indícios de deserção; se permanecer desaparecido, na forma do art. 113, por mais de trinta dias, será oficialmente considerado extraviado.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item reproduz corretamente os requisitos dos arts. 113 e 114.</p><p>Para que o militar seja considerado desaparecido, devem estar presentes os seguintes elementos:</p><ul><li>tratar-se de militar da ativa;</li><li>ter o paradeiro ignorado por mais de oito dias consecutivos;</li><li>o desaparecimento ocorrer no desempenho de qualquer serviço, em viagens, em operações militares ou em casos de calamidade pública;</li><li>não haver indícios de deserção.</li></ul><p>O art. 114 não estabelece uma situação inteiramente independente. O dispositivo utiliza a expressão “na forma do artigo anterior”, indicando que o militar deverá estar enquadrado na situação de desaparecido definida no art. 113.</p><p>Se essa situação permanecer por mais de trinta dias, o militar será oficialmente considerado extraviado.</p><p>Atenção aos prazos:</p><ul><li>mais de oito dias consecutivos: desaparecido, atendidos os demais requisitos;</li><li>mais de trinta dias desaparecido: oficialmente considerado extraviado.</li></ul><h4 class="comment-subtitle">Aplicação concreta</h4><p>Não basta que o paradeiro do militar seja desconhecido por mais de oito dias em qualquer circunstância. O desaparecimento deverá ocorrer em uma das situações previstas no art. 113 e não poderá haver indícios de deserção. Mantida essa situação por mais de trinta dias, ocorrerá a classificação oficial como extraviado.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Arts. 113 e 114`
+    },
+    {
+      topic:`Hipóteses de ausência`,
+      base:`art. 111 do Estatuto da PMMA`,
+      q:`As condutas descritas nos incisos do art. 111 são alternativas, de modo que a situação de ausente poderá decorrer tanto do não comparecimento à Organização Policial-Militar sem comunicação do motivo de impedimento quanto do afastamento, sem licença, da organização onde o militar deva permanecer, desde que a respectiva situação perdure por mais de vinte e quatro horas consecutivas.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item está de acordo com o art. 111.</p><p>O dispositivo contempla duas hipóteses distintas:</p><ul><li>deixar de comparecer à Organização Policial-Militar sem comunicar qualquer motivo de impedimento;</li><li>ausentar-se, sem licença, da Organização Policial-Militar onde deveria permanecer.</li></ul><p>As condutas não precisam ocorrer simultaneamente. A configuração de uma delas, associada ao transcurso de mais de vinte e quatro horas consecutivas, permite o enquadramento do militar na situação de ausente.</p><p>Na primeira hipótese, a lei destaca a falta de comparecimento e de comunicação do impedimento. Na segunda, o elemento relevante é a saída ou permanência fora da organização sem licença.</p><p>Também deve ser observada a expressão “mais de 24 horas”. Exatamente vinte e quatro horas não bastam para a caracterização estatutária.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O militar que deixar de comparecer à sua organização, sem informar qualquer impedimento, poderá ser considerado ausente depois de ultrapassadas vinte e quatro horas consecutivas.</p><p>Da mesma forma, poderá ser enquadrado como ausente o militar que se afastar, sem licença, da organização onde deveria permanecer pelo mesmo período legal. Não é necessário que as duas condutas ocorram conjuntamente.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 111, caput, I e II`
+    },
+    {
+      topic:`Ausência e deserção`,
+      base:`arts. 111 e 112 do Estatuto da PMMA`,
+      q:`Ultrapassado o período de vinte e quatro horas consecutivas em qualquer das situações descritas no art. 111, o militar será automaticamente considerado desertor pelo próprio Estatuto, independentemente do preenchimento dos requisitos estabelecidos na legislação pertinente.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item confundiu a situação administrativa de ausente com o enquadramento do militar como desertor.</p><p>O decurso de mais de vinte e quatro horas consecutivas, acompanhado de uma das condutas do art. 111, caracteriza a situação de ausente. Entretanto, isso não significa que o Estatuto determine automaticamente a deserção.</p><p>O art. 112 não estabelece prazo próprio nem afirma que todo militar ausente será desertor. O dispositivo remete a caracterização da deserção aos casos previstos na legislação pertinente.</p><p>Assim:</p><ul><li>o art. 111 disciplina a situação de ausente;</li><li>o art. 112 remete a caracterização da deserção à legislação aplicável;</li><li>a ausência não se converte automaticamente em deserção pelo simples decurso do prazo de vinte e quatro horas.</li></ul><p>A expressão “independentemente do preenchimento dos requisitos” contraria diretamente o art. 112.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se um militar permanecer ausente por mais de vinte e quatro horas consecutivas, poderá estar configurada a situação do art. 111. Para que seja considerado desertor, contudo, deverão estar presentes os requisitos estabelecidos na legislação pertinente.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Arts. 111 e 112`
+    },
+    {
+      topic:`Situação de desaparecido`,
+      base:`art. 113 do Estatuto da PMMA`,
+      q:`O desaparecimento poderá ser caracterizado quando o militar da ativa tiver o paradeiro ignorado por mais de oito dias consecutivos no desempenho de qualquer serviço, em viagem, em operação militar ou em caso de calamidade pública, pois essas circunstâncias são alternativas e não cumulativas.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item reproduz corretamente os elementos do art. 113.</p><p>A caracterização do desaparecimento exige:</p><ul><li>que se trate de militar da ativa;</li><li>que seu paradeiro permaneça ignorado por mais de oito dias consecutivos;</li><li>que o fato ocorra em uma das circunstâncias relacionadas no caput;</li><li>que não existam indícios de deserção.</li></ul><p>As circunstâncias legais são alternativas. O desaparecimento poderá ocorrer:</p><ul><li>no desempenho de qualquer serviço;</li><li>em viagens;</li><li>em operações militares; ou</li><li>em casos de calamidade pública.</li></ul><p>A norma não exige que essas quatro circunstâncias estejam simultaneamente presentes.</p><p>A proposição também respeitou o critério temporal ao utilizar a expressão “mais de oito dias consecutivos”. Exatamente oito dias não são suficientes.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Se o militar da ativa tiver o paradeiro ignorado por mais de oito dias consecutivos durante uma viagem e não houver indícios de deserção, poderá ser considerado desaparecido. Não será necessário demonstrar que ele também estava simultaneamente em operação militar ou em caso de calamidade pública.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 113, caput e parágrafo único`
+    },
+    {
+      topic:`Desaparecimento e extravio`,
+      base:`arts. 113 e 114 do Estatuto da PMMA`,
+      q:`Ainda que existam indícios de deserção e que o desaparecimento não tenha ocorrido em nenhuma das circunstâncias enumeradas no art. 113, o militar será oficialmente considerado extraviado se seu paradeiro permanecer ignorado por mais de trinta dias, pois o transcurso desse prazo é requisito suficiente para o enquadramento.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item está errado porque tratou o prazo superior a trinta dias como requisito isolado e suficiente.</p><p>O art. 114 emprega a expressão “na forma do artigo anterior”. Isso significa que a classificação como extraviado pressupõe que o militar esteja validamente enquadrado como desaparecido nos termos do art. 113.</p><p>Primeiro, devem estar presentes os requisitos do desaparecimento:</p><ul><li>militar da ativa;</li><li>paradeiro ignorado por mais de oito dias consecutivos;</li><li>ocorrência em uma das circunstâncias enumeradas no art. 113;</li><li>inexistência de indícios de deserção.</li></ul><p>Depois, se o militar permanecer desaparecido por mais de trinta dias, será oficialmente considerado extraviado.</p><p>A existência de indícios de deserção impede o enquadramento como desaparecido nos termos do parágrafo único do art. 113. Consequentemente, não se pode aplicar automaticamente a progressão do art. 114 apenas porque o paradeiro permaneceu ignorado por mais de trinta dias.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O simples desconhecimento do paradeiro por período superior a trinta dias não basta. É necessário que o militar tenha sido considerado desaparecido na forma do art. 113 e permaneça nessa condição pelo prazo estabelecido no art. 114.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Arts. 113 e 114`
+    },
+    {
+      topic:`Extravio e desligamento do serviço ativo`,
+      base:`arts. 114 e 115 do Estatuto da PMMA`,
+      q:`O extravio constitui uma das causas de desligamento ou exclusão do serviço ativo da Polícia Militar, mas esse efeito depende da conclusão do inquérito policial militar e deverá ser processado após a expedição do ato do governador do estado ou da autoridade que tenha recebido poderes delegados para essa finalidade.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item está de acordo com o inciso IX e com o parágrafo único do art. 115.</p><p>O art. 114 estabelece quando o militar será oficialmente considerado extraviado. Entretanto, o reconhecimento do extravio não produz, isolada e automaticamente, o desligamento do serviço ativo.</p><p>Para que o extravio seja considerado causa de desligamento ou exclusão, o inciso IX exige a conclusão do IPM — inquérito policial militar.</p><p>Além disso, o parágrafo único determina que o desligamento seja processado após a expedição de ato:</p><ul><li>do governador do estado; ou</li><li>da autoridade à qual tenham sido delegados poderes para essa finalidade.</li></ul><p>A competência, portanto, pode ser delegada. Seria incorreto afirmar que o ato é de competência exclusiva e indelegável do governador.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O militar oficialmente considerado extraviado não será desligado do serviço ativo apenas em razão do transcurso do prazo do art. 114. Para o efeito previsto no art. 115, deverá haver a conclusão do IPM e a expedição do ato administrativo pela autoridade competente.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Art. 115, IX e parágrafo único`
+    },
+    {
+      topic:`Situação no cargo e designação excepcional`,
+      base:`arts. 33 e 34 do Estatuto da PMMA`,
+      q:`A designação poderá ser admitida pelo Estatuto, e o primeiro-tenente estará na situação de interino em relação ao cargo, pois exercerá suas obrigações sem satisfazer todos os requisitos exigidos para ocupá-lo como efetivo.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>O item está de acordo com os arts. 33 e 34.</p><p>O art. 33 diferencia duas situações do militar em relação ao cargo:</p><ul><li>será efetivo quando satisfizer aos requisitos de grau hierárquico, quadro e especialização;</li><li>será interino quando exercer as obrigações do cargo sem satisfazer esses requisitos.</li></ul><p>No caso apresentado, o primeiro-tenente não preenche o requisito de grau hierárquico exigido para a função destinada a capitão. Por essa razão, não poderá ser considerado efetivo em relação ao cargo.</p><p>Entretanto, o art. 34 admite, excepcionalmente, a designação de militar de posto ou graduação inferior quando não houver militar qualificado para a função. A designação deverá respeitar a precedência hierárquica.</p><p>A situação hipotética informou expressamente:</p><ul><li>a inexistência de militar qualificado;</li><li>a designação de militar de posto inferior;</li><li>a observância da precedência hierárquica.</li></ul><p class="comment-conclusion">Portanto, estão presentes os elementos previstos no art. 34.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O primeiro-tenente poderá exercer as obrigações da função na condição de interino. Ele não se torna efetivo apenas por ter sido designado, pois continua sem satisfazer todos os requisitos estabelecidos no art. 33, inciso I.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Arts. 33, II, e 34`
+    },
+    {
+      topic:`Vedação de nova disposição`,
+      base:`art. 37 do Estatuto da PMMA`,
+      q:`Como o militar continuaria desempenhando atividade de interesse da administração pública, o Estatuto permite que ele passe à disposição do segundo órgão antes do encerramento da designação no primeiro, desde que exista autorização da autoridade competente.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item contraria diretamente o art. 37.</p><p>A vedação é aplicável ao policial militar da ativa que esteja nomeado ou designado para cargo ou função em qualquer dos órgãos relacionados no art. 36.</p><p>Enquanto essa nomeação ou designação permanecer vigente, o militar não poderá passar à disposição de outro órgão.</p><p>O dispositivo não apresenta exceção baseada:</p><ul><li>no interesse da administração pública;</li><li>na existência de autorização administrativa;</li><li>na natureza das atividades do segundo órgão;</li><li>no fato de o segundo órgão também estar relacionado no art. 36.</li></ul><p>A expressão “enquanto nomeados ou designados” delimita o período durante o qual a vedação permanece aplicável. Para que o militar seja colocado à disposição de outro órgão, deverá ser encerrada a situação anterior.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>Como a primeira designação continuava vigente, o militar não poderia ser colocado simultaneamente à disposição do segundo órgão. A autorização de uma autoridade administrativa não afasta a proibição expressamente estabelecida no art. 37.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Art. 37`
+    },
+    {
+      topic:`Ausência e deserção`,
+      base:`arts. 111 e 112 do Estatuto da PMMA`,
+      q:`As duas providências estão de acordo com o Estatuto, pois o transcurso de mais de vinte e quatro horas sem comparecimento ou comunicação caracteriza tanto a situação de ausente quanto, automaticamente, a de desertor.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>A primeira providência está correta, mas a segunda não encontra fundamento nos dispositivos apresentados.</p><p>O militar permaneceu por vinte e sete horas consecutivas sem comparecer à sua Organização Policial-Militar e sem comunicar motivo de impedimento. Como o período foi superior a vinte e quatro horas, está configurada a situação de ausente prevista no art. 111, inciso I.</p><p>Contudo, o art. 112 não estabelece que todo militar ausente seja automaticamente desertor. O dispositivo determina que a deserção será reconhecida nos casos previstos na legislação pertinente.</p><p>Assim:</p><ul><li>mais de vinte e quatro horas, em uma das hipóteses do art. 111, caracteriza a situação de ausente;</li><li>a condição de desertor depende do preenchimento dos requisitos estabelecidos na legislação aplicável.</li></ul><p>Em itens CEBRASPE, a proposição deve ser examinada integralmente. Embora esteja correta quanto à ausência, ela se torna errada ao afirmar que a deserção decorre automaticamente do mesmo prazo.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>A administração poderia registrar o militar como ausente depois de ultrapassadas vinte e quatro horas consecutivas. Não poderia, porém, fundamentar a deserção exclusivamente nesse prazo, sem verificar os requisitos previstos na legislação pertinente.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Arts. 111 e 112`
+    },
+    {
+      topic:`Desaparecimento e extravio`,
+      base:`arts. 113 e 114 do Estatuto da PMMA`,
+      q:`A providência adotada está de acordo com o Estatuto, pois o período superior a oito dias, durante viagem e sem indícios de deserção, permite o reconhecimento do desaparecimento, enquanto a classificação como extraviado exige que o militar permaneça desaparecido por mais de trinta dias.`,
+      a:true,
+      e:`<p class="comment-answer"><strong>Gabarito: CERTO.</strong></p><p>A situação reúne todos os elementos exigidos pelo art. 113 para a caracterização do desaparecimento:</p><ul><li>trata-se de militar da ativa;</li><li>o fato ocorreu durante uma viagem;</li><li>o paradeiro permaneceu ignorado por nove dias consecutivos;</li><li>não foram identificados indícios de deserção.</li></ul><p>Como nove dias representam período superior a oito dias consecutivos, o requisito temporal foi satisfeito.</p><p>A ausência de indícios de deserção também é indispensável. O parágrafo único determina que a situação de desaparecido somente será considerada quando esses indícios não estiverem presentes.</p><p>Por outro lado, o militar ainda não poderia ser classificado como extraviado. Conforme o art. 114, essa classificação exige que ele, já enquadrado na forma do art. 113, permaneça desaparecido por mais de trinta dias.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>No nono dia de paradeiro ignorado, atendidos os demais requisitos legais, o militar poderá ser considerado desaparecido. Se permanecer nessa situação por mais de trinta dias, passará a ser oficialmente considerado extraviado.</p><p class="comment-conclusion">Portanto, o item está CERTO.</p>`,
+      ref:`Arts. 113 e 114`
+    },
+    {
+      topic:`Extravio e desligamento do serviço ativo`,
+      base:`arts. 114 e 115 do Estatuto da PMMA`,
+      q:`A medida foi regular, pois o reconhecimento oficial do extravio constitui requisito suficiente para o desligamento do serviço ativo, sendo dispensáveis a conclusão do inquérito policial militar e a expedição de ato pelo governador ou por autoridade delegada.`,
+      a:false,
+      e:`<p class="comment-answer"><strong>Gabarito: ERRADO.</strong></p><p>O item está errado porque o reconhecimento oficial do extravio não é suficiente, isoladamente, para produzir o desligamento do serviço ativo.</p><p>O art. 114 disciplina a passagem da situação de desaparecido para a de extraviado. Entretanto, para que o extravio produza a consequência prevista no art. 115, inciso IX, exige-se a conclusão do inquérito policial militar — IPM.</p><p>Além disso, o parágrafo único do art. 115 determina que o desligamento seja processado após a expedição de ato:</p><ul><li>do governador do estado; ou</li><li>de autoridade à qual tenham sido delegados poderes para essa finalidade.</li></ul><p>Na situação apresentada, ocorreram duas irregularidades:</p><ul><li>o desligamento foi determinado antes da conclusão do IPM;</li><li>o ato foi praticado pelo comandante da unidade sem indicação de delegação de poderes.</li></ul><p>O comandante não adquire competência para efetuar o desligamento apenas por dirigir a unidade na qual o militar servia.</p><h4 class="comment-subtitle">Aplicação concreta</h4><p>O militar poderia ser oficialmente considerado extraviado depois de preenchidos os requisitos do art. 114. Seu desligamento do serviço ativo, contudo, dependeria da conclusão do IPM e da expedição do ato pela autoridade legalmente competente.</p><p class="comment-conclusion">Portanto, o item está ERRADO.</p>`,
+      ref:`Arts. 114 e 115, IX e parágrafo único`
+    }
+  ];
+
+  const quizList = $('#quizList');
+  const quizResult = $('#quizResult');
+  const quizStorageKey = 'pmma-estatuto-20-questoes-v4';
+  const quizRevealKey = 'pmma-estatuto-20-comentarios-v4';
+  let quizState = JSON.parse(storage.get(quizStorageKey) || '{}');
+  let quizRevealState = JSON.parse(storage.get(quizRevealKey) || '{}');
+  let quizFinished = false;
+  const hasResponse = index => Object.prototype.hasOwnProperty.call(quizState, index);
+  const reviewArticles = [
+    'art. 33', 'art. 34', 'art. 35', 'art. 36', 'arts. 37 e 38',
+    'art. 35', 'art. 36', 'art. 36', 'art. 111', 'arts. 113 e 114',
+    'art. 111', 'arts. 111 e 112', 'art. 113', 'arts. 113 e 114', 'arts. 114 e 115',
+    'arts. 33 e 34', 'art. 37', 'arts. 111 e 112', 'arts. 113 e 114', 'arts. 114 e 115'
+  ];
+
+  function showMissionResult(correctCount, wrongCount, blankCount, respondedCount) {
+    if (respondedCount < quizData.length || !quizFinished) {
+      quizResult.hidden = true;
+      quizResult.className = 'mission-result';
+      quizResult.innerHTML = '';
+      return;
+    }
+    const percentage = Math.round(correctCount / quizData.length * 100);
+    const passed = percentage >= 60;
+    quizResult.hidden = false;
+    quizResult.className = `mission-result ${passed ? 'pass' : 'fail'}`;
+    if (passed) {
+      quizResult.innerHTML = `<span class="mission-kicker">Resultado final • ${correctCount}/20 acertos • ${percentage}%</span>
+        <h3>MISSÃO CUMPRIDA</h3>
+        <p>Você alcançou o mínimo de 60% de acertos e concluiu esta etapa do treinamento.</p>
+        <p class="mission-quote">“Disciplina na preparação transforma esforço em aprovação. Continue avançando!”</p>`;
+      return;
+    }
+    const missed = quizData
+      .map((item,index) => quizState[index] === item.a ? null : reviewArticles[index])
+      .filter(Boolean);
+    const uniqueArticles = [...new Set(missed)];
+    quizResult.innerHTML = `<span class="mission-kicker">Resultado final • ${correctCount}/20 acertos • ${percentage}%</span>
+      <h3>MISSÃO FALIDA</h3>
+      <p>Você ficou abaixo dos 60% de acertos. Revise os pontos indicados e refaça o treinamento.</p>
+      <p class="review-articles"><strong>Artigos que precisam de revisão:</strong> ${uniqueArticles.join('; ')}.</p>
+      <p class="mission-quote">“Missão falida não é fim de operação: revise, corrija a rota e volte mais forte!”</p>`;
+  }
+
+  function renderQuiz() {
+    quizList.innerHTML = quizData.map((item,i) => {
+      const responded = hasResponse(i);
+      const answer = quizState[i];
+      const answered = answer === true || answer === false;
+      const correct = answered && answer === item.a;
+      const revealed = !!quizRevealState[i];
+      const status = answer === null ? '○ Item deixado em branco.' : correct ? '✓ Resposta correta.' : '✕ Resposta incorreta.';
+      const feedbackClass = answer === null ? 'blank' : correct ? 'ok' : 'no';
+      return `<article class="quiz-item" data-index="${i}">
+        <div class="quiz-q"><span class="quiz-num">${String(i+1).padStart(2,'0')}</span><div class="quiz-copy">
+          <dl class="question-meta" aria-label="Informações da questão">
+            <div><dt>Ano:</dt><dd>2026</dd></div>
+            <div><dt>Curso:</dt><dd>Professor Thiago Oliveira</dd></div>
+            <div><dt>Estilo:</dt><dd>CEBRASPE</dd></div>
+            <div><dt>Cargo:</dt><dd>Soldado QP — PMMA</dd></div>
+            <div class="meta-wide"><dt>Tópico:</dt><dd>${item.topic}</dd></div>
+            <div class="meta-wide"><dt>Base legal:</dt><dd>${item.base}</dd></div>
+          </dl>
+          <p class="quiz-statement">${item.q}</p>
+        </div></div>
+        <div class="quiz-actions"><button aria-pressed="${answer===true}" class="quiz-btn ${answer===true?'selected':''}" type="button" data-value="true">CERTO</button><button aria-pressed="${answer===false}" class="quiz-btn ${answer===false?'selected':''}" type="button" data-value="false">ERRADO</button><button aria-pressed="${answer===null}" class="quiz-btn ${answer===null?'selected':''}" type="button" data-value="blank">EM BRANCO</button></div>
+        <div class="quiz-decision ${responded?'show':''}">
+          <p>Resposta registrada. O que deseja fazer?</p>
+          <div class="quiz-decision-actions">
+            <button class="btn btn-primary quiz-choice" type="button" data-action="reveal">${revealed ? 'Ocultar gabarito comentado' : 'Ler gabarito comentado'}</button>
+            <button class="btn btn-secondary quiz-choice" type="button" data-action="next">${i === quizData.length - 1 ? 'Ver resultado final' : 'Próxima questão'}</button>
+          </div>
+        </div>
+        <div class="feedback ${revealed?'show':''} ${feedbackClass}">${revealed ? `<p class="feedback-status">${status}</p>${item.e}<span class="statute-ref">Referência: ${item.ref}</span>` : ''}</div>
+      </article>`;
+    }).join('');
+    $$('.quiz-btn',quizList).forEach(button => button.addEventListener('click', event => {
+      const item = event.target.closest('.quiz-item');
+      const index = Number(item.dataset.index);
+      const value = event.target.dataset.value;
+      quizState[index] = value === 'blank' ? null : value === 'true';
+      quizRevealState[index] = false;
+      quizFinished = false;
+      storage.set(quizStorageKey, JSON.stringify(quizState));
+      storage.set(quizRevealKey, JSON.stringify(quizRevealState));
+      renderQuiz();
+      const updatedItem = $(`.quiz-item[data-index="${index}"]`,quizList);
+      if (updatedItem) updatedItem.querySelector('.quiz-decision .quiz-choice')?.focus();
+    }));
+    $$('.quiz-choice',quizList).forEach(button => button.addEventListener('click', event => {
+      const item = event.target.closest('.quiz-item');
+      const index = Number(item.dataset.index);
+      if (event.target.dataset.action === 'reveal') {
+        quizRevealState[index] = !quizRevealState[index];
+        storage.set(quizRevealKey, JSON.stringify(quizRevealState));
+        renderQuiz();
+        const updatedItem = $(`.quiz-item[data-index="${index}"]`,quizList);
+        if (quizRevealState[index]) updatedItem?.querySelector('.feedback')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+        return;
+      }
+      if (index === quizData.length - 1) {
+        const pendingIndex = quizData.findIndex((item,questionIndex) => !hasResponse(questionIndex));
+        const pendingItem = $(`.quiz-item[data-index="${pendingIndex}"]`,quizList);
+        if (pendingItem) {
+          showToast('Responda as questões pendentes para concluir a missão');
+          pendingItem.scrollIntoView({behavior:'smooth',block:'start'});
+          setTimeout(() => pendingItem.querySelector('.quiz-btn')?.focus(), 450);
+          return;
+        }
+        quizFinished = true;
+        renderQuiz();
+        quizResult.scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
+      const next = $(`.quiz-item[data-index="${index+1}"]`,quizList);
+      (next || quizResult).scrollIntoView({behavior:'smooth',block:'start'});
+      if (next) setTimeout(() => next.querySelector('.quiz-btn')?.focus(), 450);
+    }));
+    const correctCount = quizData.reduce((sum,item,i) => sum + (quizState[i] === item.a ? 1 : 0),0);
+    const wrongCount = quizData.reduce((sum,item,i) => sum + ((quizState[i] === true || quizState[i] === false) && quizState[i] !== item.a ? 1 : 0),0);
+    const blankCount = quizData.reduce((sum,item,i) => sum + (hasResponse(i) && quizState[i] === null ? 1 : 0),0);
+    const respondedCount = quizData.reduce((sum,item,i) => sum + (hasResponse(i) ? 1 : 0),0);
+    const pendingCount = quizData.length - respondedCount;
+    const score = correctCount - wrongCount;
+    $('#scoreValue').textContent = score;
+    $('#quizStats').textContent = `Acertos: ${correctCount} • Erros: ${wrongCount} • Em branco: ${blankCount} • Pendentes: ${pendingCount}`;
+    $('#quizProgressText').textContent = `${respondedCount}/${quizData.length}`;
+    $('#quizProgressBar').style.width = `${respondedCount / quizData.length * 100}%`;
+    showMissionResult(correctCount, wrongCount, blankCount, respondedCount);
+    if (correctCount === quizData.length) showToast('Excelente: 20 de 20!');
+  }
+  $('#resetQuiz').addEventListener('click', () => {
+    quizState = {};
+    quizRevealState = {};
+    quizFinished = false;
+    storage.remove(quizStorageKey);
+    storage.remove(quizRevealKey);
+    renderQuiz();
+    showToast('Questões reiniciadas');
+  });
+  renderQuiz();
+
+  $$('.flashcard').forEach(card => {
+    const flip = () => card.classList.toggle('flipped');
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); } });
+  });
+
+  addEventListener('keydown', event => {
+    if (event.target.matches('input,textarea,select')) return;
+    if (event.key === '/') { event.preventDefault(); searchInput.focus(); }
+    if (event.key.toLowerCase() === 'd') toggleTheme();
+    if (event.key.toLowerCase() === 'p') { event.preventDefault(); window.print(); }
+    if (event.key === 'Escape') { sidebar.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+</script>
+</body>
+</html>
